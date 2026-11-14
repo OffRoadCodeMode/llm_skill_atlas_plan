@@ -85,4 +85,12 @@ same topic. If one is active:
   (systems rely on git history + DRs for their record — no CHANGELOG).
 - If it resolves an open question, tick it in `open-questions.md` and link back —
   removing it from the overview OQ index if it was listed there.
+- **If it answers a research goal** (`RG-XXX` in a system or workstream
+  INDEX), mark the goal `answered` with this DR's link in the same action. If
+  that was the owner's last open goal — or the DR belongs to a later phase
+  than its system is in — **ask the gate question now**: *"Does this close
+  research for <system>? Shall I advance it to <next phase>, or is there more
+  to research?"* (see `references/domains/<domain>/phases.md` → "Propose
+  advancing"). For a workstream goal, also ask whether the workstream is
+  complete and re-check the gate of the system it `feeds`.
 - Commit individually: `dr: DR-XXX <short title>`.

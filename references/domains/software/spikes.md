@@ -74,7 +74,11 @@ Track `status:` in the spec frontmatter: `proposed` → `running` → `concluded
    extend.
 3. **Conclude** — write `results.md`. If the outcome amounts to a decision
    ("yes, we can use library X"), **capture a DR immediately**
-   (`references/agents/decision-record.md`) and link it from results.
+   (`references/agents/decision-record.md`) and link it from results. Then
+   **re-check the gate** of the owning system — and of any other system whose
+   research goal the spike informed (list the spike in that system's INDEX
+   Contents too) — and propose advancing if it is met (`phases.md` →
+   "Propose advancing").
 
 Spikes can **unblock**: when a spike is raised against a gating question, note it
 in the system's `open-questions.md` (with `blocks:` if it gates a phase) and

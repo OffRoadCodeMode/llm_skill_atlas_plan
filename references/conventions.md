@@ -77,7 +77,7 @@ when you add the artifact; `orchestrator` can regenerate any INDEX on request.
 | `overview/risks.md` | project-wide risks + index of high-severity per-owner risks |
 | `overview/costs.md` | project-wide cost register / budget (rolls up per-system registers) |
 | `overview/system-map.md` | top-level system relationships (edges from all systems) |
-| `DASHBOARD.md` rows | system/workstream `INDEX.md` frontmatter |
+| `DASHBOARD.md` rows | system/workstream `INDEX.md` frontmatter; the `Gate` cell mirrors the current phase's exit criteria vs evidence |
 
 `project/conception/` is the **pre-system space**: exploration that exists
 before any system or workstream owns it. Research here is expected to migrate
@@ -250,7 +250,8 @@ Session logs don't need frontmatter.
   sub-systems: `van/electrical/DR-001`; project-level workstreams:
   `financing/DR-001`; nested workstreams: `van/cad-design/DR-001`.
 - Requirements: `REQ-XXX`. Open questions: `OQ-XXX`. Tasks: `TASK-XXX`.
-  Risks: `R-XXX`. All numbered per register/system/workstream; qualify across
+  Risks: `R-XXX`. Research goals: `RG-XXX` (in the owner's `INDEX.md`; see
+  `references/agents/research.md` → "Research goals"). All numbered per register/system/workstream; qualify across
   owners when referenced from a roll-up (e.g. `electrical/TASK-002`,
   `financing/TASK-001`).
 - Superseded artifacts move to an `_archive/` subfolder; keep the link, mark

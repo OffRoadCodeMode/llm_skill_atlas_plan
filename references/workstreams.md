@@ -83,10 +83,16 @@ created → active → complete
 ```
 
 1. **Created** — agent recommends, user confirms. Scaffold from
-   `templates/workstream/`.
+   `templates/workstream/`. Record its **goal** — the decision it exists to
+   make (`RG-XXX`, e.g. "decide which tracker app to use") — and which system
+   it `feeds`, if any (see `references/agents/research.md` → "Research goals").
 2. **Active** — tasks progress, research accumulates, decisions captured.
-3. **Complete** — all tasks done, decisions recorded, outcome documented in
-   NOTES.md. Set frontmatter `status: complete`.
+3. **Complete** — all tasks done, goal(s) answered by DRs, outcome documented
+   in NOTES.md. Set frontmatter `status: complete`. **When the DR answering the
+   last goal lands, propose completing the workstream — and if it feeds a
+   system, re-check that system's gate in the same breath**: *"DR-003 answers
+   this workstream's goal. Complete it? It feeds tracker-integration — does
+   that close its research, shall I advance it to requirements?"*
 
 Not all workstreams lead to systems. "Decide PM tool" completes with a DR and
 that's it — the outcome is a decision, not an artifact to build.

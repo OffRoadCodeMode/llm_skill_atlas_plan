@@ -8,7 +8,7 @@ project-level phase.
 | Phase | Description | Exit criteria (the gate) |
 |-------|-------------|--------------------------|
 | **onboarding** | Gathering project context, defining mission | Mission written, initial systems identified, `DASHBOARD.md` created |
-| **research** | Investigating approaches, competitors, technology | Research docs exist for all identified streams, each reviewed, open questions logged |
+| **research** | Investigating approaches, competitors, technology | Every research goal (`RG-XXX`, system INDEX → "Research goals") answered by a DR or dropped with a reason; supporting research docs/spikes reviewed; open questions logged |
 | **requirements** | Defining what the system must do | Functional + non-functional requirements written, each has an ID (REQ-XXX), reviewed against mission |
 | **architecture** | Designing system structure | Architecture diagrams created, DRs for key decisions, component decomposition done, data flow mapped |
 | **design** | Detailed design | API contracts defined, data models designed, wireframes for user-facing parts, spike prototypes for risky components — concluded `spikes/<name>/spec.md` + `results.md` per spike (see `spikes.md`) |
@@ -21,6 +21,25 @@ A system advances only when **every exit criterion is satisfied by a named
 artifact**. `audit` checks each criterion against real files and reports met /
 missing / stale; `scope-check` confirms the move aligns with `mission.md`. A gate
 with unmet criteria or unresolved **blocking** open questions does not pass.
+
+## Propose advancing — don't wait to be asked
+
+Gates are checked **proactively**, like decisions are captured: the agent
+proposes the advance the moment a gate looks met; the user confirms. Check the
+gate of the affected system when:
+
+- a DR answers a research goal (especially the last open one);
+- a spike concludes or a workstream completes that feeds the system;
+- a DR or artifact belonging to a **later** phase lands (e.g. a design-level DR
+  while the system is in `research`) — phase lag is a signal the gate may have
+  been passed without anyone noticing;
+- a session resumes or ends (the dashboard's `Gate` column is the quick view).
+
+Phrase it as a question with the evidence: *"RG-001 is answered by DR-003 and
+the spikes are concluded — advance tracker-integration to requirements, or is
+there more research to do?"* Never skip a phase silently; if the user wants to
+jump (e.g. research → design), name the skipped gates and their missing
+evidence first.
 
 ## Phases vs folders
 

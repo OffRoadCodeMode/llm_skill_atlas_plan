@@ -73,6 +73,12 @@ files changed since the last audit (determined from the incremental git diff).
 5. **Phase-gate satisfaction** — for each system (including sub-systems), check
    the current phase's exit criteria against real evidence; report gates met /
    unmet / blocked. Sub-system phases are checked independently of their parent.
+   Also report: **research goals** — open `RG-XXX` whose answering DR already
+   exists (unticked), and research-phase systems with no goals (gate
+   unjudgeable); **phase lag** — a gate that is met, or artifacts belonging to
+   a later phase (design-level DRs, requirements, contracts) while the system
+   sits in an earlier one; a dashboard `Gate` cell that disagrees with the
+   evidence. A met gate is reported as "propose advancing", never applied.
 6. **Open questions** — unresolved questions tagged as gating a phase (blocking).
    Verify the `project/overview/open-questions.md` index against the per-system
    and per-workstream files: blocking questions missing from the index, and

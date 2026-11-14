@@ -31,6 +31,12 @@ exists, scan it for any `CONFLICT-*.md` files. If any exist with `status: open`,
 summarise them and ask the user to resolve before continuing. Conflicts block
 safe advancement.
 
+Then **check the gates** — the dashboard's `Gate` column shows each active
+system's next exit criterion and whether it's met. If any looks met (or stale),
+load `references/domains/<domain>/phases.md` and propose the advance (see
+"Propose advancing" there). Don't treat `phase` as a label: it's a claim the
+evidence must support.
+
 Then skim **`project/overview/TASKS.md`** — the global task roll-up is the
 actionable "what's next": in-progress and blocked items across every system
 and workstream, in one table.
@@ -140,7 +146,13 @@ When wrapping up:
 6. **Check for decision conflicts.** The pre-DR conflict scan runs at capture
    time; if this session's DRs contradict an active DR without superseding it,
    flag now — the next audit will formalise any conflict.
-7. **Save the memory pointer** if phase or focus changed (see "Memory pointer"
+7. **Gate check for every system touched this session.** Update its
+   dashboard `Gate` cell; if a gate is met, ask the user whether to advance
+   (see `references/domains/<domain>/phases.md` → "Propose advancing").
+8. **Run the audit** — full pass (`references/agents/audit.md` → "When to
+   run"), report-only. Write the `sessions/.atlas-audit-state` marker so the next
+   incremental run has a baseline.
+9. **Save the memory pointer** if phase or focus changed (see "Memory pointer"
    above).
 
 ## Mid-session decision capture

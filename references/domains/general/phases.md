@@ -7,7 +7,7 @@ conversion, event, personal build). Each **system** tracks its own phase in its
 | Phase | Description | Exit criteria (the gate) |
 |-------|-------------|--------------------------|
 | **plan** | Defining the project, its mission and scope | Mission written, initial systems identified, `DASHBOARD.md` created |
-| **research** | Investigating options, approaches, constraints | Research docs exist for all identified streams, each reviewed, open questions logged |
+| **research** | Investigating options, approaches, constraints | Every research goal (`RG-XXX`, system INDEX → "Research goals") answered by a DR or dropped with a reason; supporting research docs reviewed; open questions logged |
 | **design** | Designing the solution | Design docs created, DRs for key decisions, diagrams where useful |
 | **execute** | Building / doing the work | Work in progress, tasks tracked, progress visible on dashboard |
 | **review** | Testing, validating, refining | Validation complete, issues logged, ready for completion |
@@ -38,3 +38,13 @@ one-way doors. If new information invalidates a design, move the system back to
 A system advances only when every exit criterion is satisfied by a **named
 artifact**. `audit` verifies the gate; `scope-check` confirms alignment with
 `mission.md`. Unmet criteria or unresolved blocking open questions hold the gate.
+
+## Propose advancing — don't wait to be asked
+
+Gates are checked **proactively**: propose the advance the moment a gate looks
+met (the user confirms). Check the affected system's gate when a DR answers a
+research goal, when a workstream that feeds it completes, when an artifact
+belonging to a later phase lands (phase lag), and at session resume/end (the
+dashboard's `Gate` column). Ask with the evidence: *"RG-002 is answered by
+DR-004 — advance the van system to design, or is there more research to do?"*
+If the user wants to skip a phase, name the skipped gates first.

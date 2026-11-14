@@ -4,6 +4,38 @@ All notable changes to the Atlas framework itself. Format: reverse chronological
 Bump the `version:` field in `SKILL.md` frontmatter (semver) for convention changes;
 a major bump signals breaking convention changes.
 
+## 1.5.0 — 2026-11-14
+
+Found dogfooding PackHound (A-011): a system sat in `research` for days after
+its gate was met, and the agent never suggested advancing — gate rules were
+never in context unless the user said "advance", and research had no defined
+finish line.
+
+- **Research goals (new concept).** Every research stream starts with the
+  decision it exists to make — "we are researching to decide …" — recorded as
+  `RG-XXX` in the system INDEX ("Research goals" table, new in the template)
+  or the workstream INDEX ("Goal" line, with `feeds: <system>`). A DR answers
+  a goal. The research gate (software + general packs) is now "every goal
+  answered or dropped". `research.md` → "Research goals".
+- **Propose advancing — don't wait to be asked.** New section in both
+  `phases.md` files; `Advance` in `SKILL.md` reframed like `Decide`. Triggers:
+  a DR answers the last goal, a feeding workstream/spike concludes, a
+  later-phase artifact lands (phase lag), resume and end of session. Skipping a
+  phase requires naming the skipped gates first.
+- **Hooks.** `decision-record.md` (mark goal answered, ask the gate question),
+  `workstreams.md` (complete → re-check the fed system's gate), `spikes.md`
+  (conclude → re-check gates, list the spike in other systems it informed),
+  `system-lifecycle.md` (seed goals at scaffold; propose advance).
+- **Gate column** on the dashboard Systems table (template + conventions
+  roll-up table); resume checks it; end of session updates it **and now runs
+  the audit** (was only stated in `audit.md`).
+- **Phase-aligned TASKS templates** (core + software pack) — phase headings.
+- **Audit check 5** also reports unticked/missing research goals and phase lag.
+- **Upgrading a project:** add the `Gate` column to the dashboard, a
+  "Research goals" table to each system in `research`, and goal lines to
+  active workstreams (convention change — ask the user first, per
+  `governance.md`).
+
 ## 1.4.4 — 2026-11-10
 
 - **Doc fix (no convention change).** `system-lifecycle.md` → "Scaffolding a

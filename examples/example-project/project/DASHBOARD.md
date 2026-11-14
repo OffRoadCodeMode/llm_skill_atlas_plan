@@ -6,9 +6,9 @@
 
 ## Systems
 
-| System | Parent | Type | Phase | Status | Tasks (open) | External Links |
-|--------|--------|------|-------|--------|--------------|----------------|
-| feed-collector | | backend | design | active | 2 | [repo](https://github.com/offroadcodemode/nightowl) (empty) |
+| System | Parent | Type | Phase | Gate | Status | Tasks (open) | External Links |
+|--------|--------|------|-------|------|--------|--------------|----------------|
+| feed-collector | | backend | design | implementation: data model (TASK-001) open | active | 2 | [repo](https://github.com/offroadcodemode/nightowl) (empty) |
 
 ## Workstreams
 

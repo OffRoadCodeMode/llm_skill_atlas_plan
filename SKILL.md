@@ -7,7 +7,7 @@ description: Project planning framework. Onboards any project (software,
   track decisions or ADRs, manage phases or workstreams, plan a build, spike
   an idea, or pick up a project after a break. Do not use for one-off drafts
   or general Q&A.
-version: 1.4.4
+version: 1.5.0
 tags: [planning, project-management, wiki, framework]
 ---
 
@@ -85,7 +85,7 @@ the skill folder.
 Speak and act in these verbs, whatever the interface:
 
 - **Onboard**: establish `mission.md` and the initial systems. See `references/onboarding.md`
-- **Advance**: move a system through a phase gate, with evidence. See `references/domains/<domain>/phases.md`
+- **Advance**: move a system through a phase gate, with evidence — **propose it the moment a gate looks met; don't wait to be asked** (a DR answers the last research goal, a feeding workstream/spike concludes, a later-phase artifact lands, resume/end of session). See `references/domains/<domain>/phases.md` → "Propose advancing"
 - **Decide**: capture a Decision Record when a choice is made — **immediately**, not later. Every decision is a DR file in the system's `design/decisions/` folder or the workstream's `decisions/` folder. See `references/agents/decision-record.md`
 - **Diagram**: create a visual diagram when the conversation involves spatial layouts, physical dimensions, system relationships, or structural planning — don't wait to be asked. See `references/agents/diagram.md`
 - **Plan**: break work into tasks / milestones for a system or workstream. See `templates/system/TASKS.md` or `templates/workstream/TASKS.md`
@@ -94,7 +94,10 @@ Speak and act in these verbs, whatever the interface:
 - **Workstream**: create, advance, or complete a workstream — a process you complete (not a thing you build). See `references/workstreams.md`
 
 Research/ingest lives *inside* Onboard and the research phase: a means to unblock
-requirements -> design -> build, never the product.
+requirements -> design -> build, never the product. **Every research stream has
+a goal — the decision it lets us make** ("we are researching to decide …",
+`RG-XXX`); a DR answers it, and the last answered goal triggers the Advance
+question. See `references/agents/research.md` → "Research goals".
 
 ---
 
@@ -111,7 +114,8 @@ requirements -> design -> build, never the product.
 | See all work across the project (the global task roll-up) | `project/overview/TASKS.md` (mirror it on every local task change — same action) |
 | Browse all decisions / scan for same-topic DRs before deciding | `project/overview/DECISIONS.md` (add a row at every DR capture) |
 | Track how systems relate (APIs, streams, power, adjacency) | `references/system-lifecycle.md` (section "Relating systems"); `project/overview/system-map.md` |
-| Know the phases + exit gates for this project | `references/domains/<active-domain>/phases.md` |
+| Know the phases + exit gates for this project; check whether a gate is met (at resume, end of session, after a DR / spike / workstream closes) | `references/domains/<active-domain>/phases.md` |
+| Start research / set what it must decide | `references/agents/research.md` (section "Research goals") |
 | Log what happened this session | `references/agents/session-log.md` |
 | Capture a significant decision | `references/agents/decision-record.md` (+ row in `overview/DECISIONS.md`) |
 | Create a diagram (layout, schematic, plan, system map) | `references/agents/diagram.md` |

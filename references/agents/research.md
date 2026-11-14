@@ -4,6 +4,30 @@ Synthesises external material into cited, frontmatter-tagged research docs durin
 Onboard and the research phase. Research is a **means to unblock** requirements →
 design → build — never the product.
 
+## Research goals — research exists to make a decision
+
+Every research stream starts with a **goal: the decision it lets us make**,
+phrased as "we are researching to decide …" (e.g. *"to decide which tracker
+app to use"*). A goal is answered by a Decision Record — or explicitly dropped
+with a reason. Research without a goal has no finish line, so its owner's
+phase gate can never be judged.
+
+- **Record goals where the research lives**, before (or as) the research starts:
+  a system's `INDEX.md` → "Research goals" table, or a workstream's `INDEX.md`
+  → "Goal" line. IDs `RG-XXX`, numbered per owner.
+- **Each goal names the owner it unblocks** — usually the system whose phase it
+  gates. A workstream goal that serves a system says so (`feeds: <system>`).
+- **Answered = a DR exists.** When a DR is captured that answers a goal, mark
+  the goal `answered` with the DR link **in the same action** (see
+  `references/agents/decision-record.md` → "After capturing").
+- **When the last goal is answered, ask** — don't wait to be asked:
+  *"DR-XXX answers RG-002, the last open research goal for <system>. Does this
+  close its research — shall I advance it to <next phase>, or is there more to
+  research?"* New questions raised by the answer become new goals (research
+  continues) or open questions for the next phase.
+- Goals may be added at any time; the research gate is "every goal answered or
+  dropped", not "every goal predicted up front".
+
 ## Where research goes
 
 Research is a folder that can live in three places:

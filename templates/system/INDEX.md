@@ -36,6 +36,16 @@ Remove this section if no sub-systems exist.]
 |------------|---------|-------|
 | [name] | [one-liner] | [current phase] |
 
+## Research goals
+The decisions this system's research exists to make (see
+`references/agents/research.md` → "Research goals"). The research gate is met
+when every goal is `answered` (by a DR) or `dropped` (with a reason). When the
+last one closes, propose advancing the phase.
+
+| ID | We are researching to decide… | Status | Answered by |
+|----|--------------------------------|--------|-------------|
+| RG-001 | [decision question] | open | — |
+
 ## Relationships
 How this system connects to others. Edges are recorded here and in the relevant
 system map in the same action — `project/overview/system-map.md` for a top-level

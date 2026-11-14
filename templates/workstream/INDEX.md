@@ -13,6 +13,12 @@ system: <system-name>  # Optional: present only when this is a nested (system-ow
 
 [One-line purpose: what process this workstream completes.]
 
+**Goal:** RG-001 — we are working to decide [decision question] · status: open
+· answered by: — · feeds: [system whose phase this unblocks, or "none"]
+<!-- A workstream may hold several goals (RG-001, RG-002 …). When the last is
+answered, propose completing the workstream AND re-check the gate of the
+system it feeds (references/workstreams.md → "Lifecycle"). -->
+
 ## Artifacts
 - [Tasks](TASKS.md)
 - [Notes](NOTES.md)

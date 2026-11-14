@@ -11,6 +11,10 @@ verified by audit:
   (system_type, parent, status, phase). Never hand-author rows.
   Sub-systems listed under their parent (blank Parent = top-level).
   Tasks (open) = todo + in-progress + blocked, from overview/TASKS.md.
+  Gate = the current phase's exit gate in one cell: "<next phase>: met" or
+  "<next phase>: <what's missing>" (e.g. "requirements: RG-002 open").
+  Updated when the evidence changes and at every resume/end-of-session gate
+  check; "met" means propose the advance now (phases.md → "Propose advancing").
 - Workstreams rows: updated INLINE when a workstream's INDEX.md or TASKS.md
   changes. Task counts from TASKS.md checkboxes. Owner: "project" or system
   name (from INDEX.md `system:` frontmatter).
@@ -21,9 +25,9 @@ project/overview/ — link to them, never copy them here.
 
 ## Systems
 
-| System | Parent | Type | Phase | Status | Tasks (open) | External Links |
-|--------|--------|------|-------|--------|--------------|----------------|
-| | | | | | | |
+| System | Parent | Type | Phase | Gate | Status | Tasks (open) | External Links |
+|--------|--------|------|-------|------|--------|--------------|----------------|
+| | | | | | | | |
 
 ## Workstreams
 

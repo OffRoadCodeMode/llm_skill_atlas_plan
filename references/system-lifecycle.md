@@ -79,9 +79,16 @@ systems link to only when an edge needs it.
 
 - **Advance a phase** — only when the current phase's exit criteria are met by
   named artifacts (see `references/domains/<domain>/phases.md`); `audit` verifies
-  the gate, `scope-check` confirms mission alignment. Record the transition in
-  the system `INDEX.md` frontmatter (`phase:`), mirror it to the dashboard row
-  in the same action, and note it in the session log.
+  the gate, `scope-check` confirms mission alignment. **Propose** the advance as
+  soon as the gate looks met — don't wait to be asked (see
+  `references/domains/<domain>/phases.md` → "Propose advancing"). Record the
+  transition in the system `INDEX.md` frontmatter (`phase:`), mirror it (and
+  the new `Gate` cell) to the dashboard row in the same action, and note it in
+  the session log.
+- **Research goals** — when a system is scaffolded in its first research phase,
+  ask "what do we need to decide?" and seed its INDEX "Research goals" table
+  (`RG-XXX`). Without goals the research gate can't be judged (see
+  `references/agents/research.md` → "Research goals").
 - **Add artifacts** — research docs, DRs, diagrams, requirements — in the relevant
   subfolder, linked (min 2 links) and (if claim-bearing) with frontmatter.
   System-specific research goes in `<system>/research/`; general or

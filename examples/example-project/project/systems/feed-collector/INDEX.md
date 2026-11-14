@@ -31,6 +31,11 @@ fetch/parse core proves itself.
 Early feed-library survey: [rss-ecosystem](../../conception/research/rss-ecosystem.md).
 Spike: [feed-parse-benchmark](spikes/feed-parse-benchmark/spec.md).
 
+## Research goals
+| ID | We are researching to decide… | Status | Answered by |
+|----|--------------------------------|--------|-------------|
+| RG-001 | Where deduplicated entries are stored | answered | [DR-001](design/decisions/DR-001.md) |
+
 ## Relationships
 None yet — only system in the project.
 
