@@ -137,6 +137,15 @@ files changed since the last audit (determined from the incremental git diff).
     - A system research doc covering a process topic (procurement,
       certification, decision-making) → suggest the relevant workstream.
 
+    - **Workstream placement** — a project-level workstream whose goal `feeds`
+      one system, or whose DRs/research are referenced mainly by one system
+      (e.g. its Boundaries say "choosing X → <workstream>") → suggest folding it
+      into that system's research or nesting it under the system
+      (`references/workstreams.md` → "Placement test").
+    - **Spikes informing another system** — a spike whose results answer a
+      research goal of a system other than its owner, not listed in that
+      system's INDEX → suggest cross-listing.
+
     Signals: inbound link sources, names in title/body, topic scope. This is a
     judgment-based check: report only, suggest the move, do not relocate.
 18. **Workstream → System spawning** — completed workstreams (`status: complete`)

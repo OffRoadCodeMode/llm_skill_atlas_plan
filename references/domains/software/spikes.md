@@ -51,15 +51,31 @@ tested what it claimed by comparing against `spec.md`.**
 Spike code's home is a **decision made at spec time — ask the user, don't
 default silently**. Record it in `spec.md` frontmatter:
 
-- `code_location: in-repo` → code lives in `spikes/<name>/code/`. Good for small
-  throwaway scripts and benchmarks; keeps the experiment reproducible next to its
-  results.
+- `code_location: in-repo` → code lives in `<system>/spikes/<name>/code/` (inside
+  the planning repo, next to its spec). Good for small throwaway scripts and
+  benchmarks; keeps the experiment reproducible next to its results.
 - `code_location: external` → code lives elsewhere (the project's code repo, a
   scratch repo) — set `code_ref:` to the path or URL. Good when the spike needs
-  the real codebase or toolchain.
+  the real codebase or toolchain, or when the plan lives inside the product repo
+  and code shouldn't sit in `plan/`.
+
+**One record, one evidence folder.** The planning repo holds the *record*
+(`spec.md`, `results.md`); the code location holds *code and raw evidence*.
+Keep them distinguishable:
+
+- Never write a `results.md` (or `spec.md`) in the external code folder — raw
+  notes there are `FINDINGS.md` / `logs/`. There is exactly one `results.md`
+  per spike, in the plan.
+- Prefer an external folder name that doesn't mirror the plan's
+  (`experiments/<name>/` or `spike-code/<name>/` rather than a second
+  `spikes/<name>/`); if the project already uses one, keep it and say so in
+  the root `AGENTS.md`.
+- A spike belongs to the one system whose risk it de-risks; if it also answers
+  another system's research goal, list it in that system's INDEX Contents
+  ("informing spikes") rather than copying it.
 
 Naming note: spike code is **throwaway** unless the user promotes it. Production
-code derived from a spike belongs in the project's code repo, not in `spikes/`.
+code derived from a spike belongs in the project's code repo, not in a spike folder.
 
 ## Lifecycle
 

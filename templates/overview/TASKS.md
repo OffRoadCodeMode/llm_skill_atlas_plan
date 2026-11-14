@@ -17,7 +17,7 @@
 ## Systems
 
 ### <system-name>
-> Mirror of [<system>/TASKS.md](../project/systems/<system>/TASKS.md)
+> Mirror of [<system>/TASKS.md](../systems/<system>/TASKS.md)
 
 - [ ] TASK-001: Description | priority: high | estimate: — | status: todo
 - [x] TASK-002: Description | priority: low | estimate: — | status: done
@@ -25,14 +25,14 @@
 ## Workstreams (project-level)
 
 ### <workstream-name>
-> Mirror of [workstreams/<name>/TASKS.md](../project/workstreams/<name>/TASKS.md)
+> Mirror of [workstreams/<name>/TASKS.md](../workstreams/<name>/TASKS.md)
 
 - [ ] [task] ...
 
 ## Workstreams (nested in systems)
 
 ### <system>/<workstream-name>
-> Mirror of [systems/<system>/workstreams/<name>/TASKS.md](../project/systems/<system>/workstreams/<name>/TASKS.md)
+> Mirror of [systems/<system>/workstreams/<name>/TASKS.md](../systems/<system>/workstreams/<name>/TASKS.md)
 
 - [ ] [task] ...
 

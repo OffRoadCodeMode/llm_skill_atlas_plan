@@ -42,8 +42,14 @@ Research is a folder that can live in three places:
   exists before — or outside of — any system or workstream. Expect docs to
   migrate into an owner's `research/` as the project takes shape.
 
-If unsure, ask: "does this finding apply to one system, a specific process
-(workstream), or the whole project?"
+**Precedence:** if a system exists whose research goal the research answers,
+it goes in that **system's** `research/` — even if a workstream is running
+alongside (a nested workstream's `research/` is the only other fit). Workstream
+research is for processes that don't feed one system; `conception/` is for
+research before any system or workstream exists.
+
+If unsure, ask: "which decision does this research help us make, and who owns
+that decision?" — the owner of the goal is the home.
 
 ## Behaviour (minimum)
 

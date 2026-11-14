@@ -4,6 +4,38 @@ All notable changes to the Atlas framework itself. Format: reverse chronological
 Bump the `version:` field in `SKILL.md` frontmatter (semver) for convention changes;
 a major bump signals breaking convention changes.
 
+## 1.5.1 — 2026-11-14
+
+Found dogfooding PackHound: a "choose the tracker" workstream was created at
+project level next to the tracker-integration system it fed — the skill's own
+canonical project-level example was "choose a PM tool" — so the system's
+research and DRs lived outside it; spike records and spike code looked
+duplicated.
+
+- **Placement test for workstreams** (`workstreams.md` → "Where workstreams
+  live"; referenced from onboarding, orchestrator, system-lifecycle): a
+  decision a system is built around is that system's **research goal**, not a
+  workstream; if big enough to be its own process it is **nested** under that
+  system; project-level only for whole-project / multi-system / no-system
+  processes. Propose moving a project-level workstream when a system it feeds
+  appears. "Choose a PM tool" examples requalified ("…when nothing will be
+  built around it"); the onboarding tree now shows a nested workstream.
+- **Research precedence** (`research.md`, `conventions.md`,
+  `system-lifecycle.md`): the owner of the research goal is the home.
+- **System INDEX template:** Boundaries hint — don't delegate a built-around
+  decision to a workstream.
+- **Spikes** (`spikes.md`): in-repo path is `<system>/spikes/<name>/code/`;
+  exactly one `results.md` per spike (in the plan), raw evidence in the code
+  folder is `FINDINGS.md`/`logs/`; external code folder should not mirror the
+  plan's `spikes/` name; cross-list spikes that inform another system.
+- **Audit check 17** also flags misplaced project-level workstreams and
+  un-cross-listed informing spikes.
+- **Fix:** `templates/overview/TASKS.md` mirror links pointed at
+  `../project/...` (wrong from `project/overview/`); now `../systems/…`,
+  `../workstreams/…`.
+- Example project: `hosting-options` now states its goal and why it is
+  project-level.
+
 ## 1.5.0 — 2026-11-14
 
 Found dogfooding PackHound (A-011): a system sat in `research` for days after

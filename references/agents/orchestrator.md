@@ -19,7 +19,9 @@ slash commands in an IDE).
   that grows its own research, decisions, or phase is a sub-system candidate.
 - **Workstream suggestions** — when a process is identified that needs tracking
   but doesn't involve building an artifact (e.g. "secure financing", "research
-  vehicle options", "choose a PM tool", "complete 3D CAD design"), **recommend**
+  vehicle options", "complete 3D CAD design"), and isn't a decision an existing
+  system is built around (that's the system's research goal — run the placement
+  test in `references/workstreams.md`), **recommend**
   creating a workstream (the user confirms); hand off to
   `references/workstreams.md` to scaffold. State whether the workstream should
   be **project-level** (`project/workstreams/`) or **system-level / nested**

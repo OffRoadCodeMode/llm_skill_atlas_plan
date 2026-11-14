@@ -47,9 +47,10 @@ tight: one screen, five short blocks plus one tree.** Then the interview begins
    │   ├── DASHBOARD.md           # scoreboard: phase/status per system, milestones
    │   ├── systems/
    │   │   ├── system-a/          # in design: research/, design/decisions/, TASKS.md
-   │   │   └── system-b/          # still in research; lighter so far
+   │   │   │   └── workstreams/   # a process owned by system-a (nested)
+   │   │   └── system-b/          # still in research; its research goals + research/
    │   ├── workstreams/
-   │   │   └── workstream-a/      # a process being completed: tasks, decisions, notes
+   │   │   └── workstream-a/      # a process serving the whole project
    │   ├── overview/              # always-current roll-ups: all tasks, all decisions,
    │   │                          # open questions, costs, risks
    │   └── conception/research/   # exploration that predates any system
@@ -171,9 +172,12 @@ the full hierarchy during onboarding; let it emerge as the project develops (see
 Workstreams (processes you complete — see `references/workstreams.md`) are not
 created during onboarding by default. They emerge as the project develops and
 processes are identified that need tracking (e.g. "secure financing", "research
-vehicle options", "choose a PM tool"). The agent recommends creating a workstream
+vehicle options", "get certified"). The agent recommends creating a workstream
 when a process warrants structured tracking; the user confirms. Don't force
 workstream creation during onboarding — let them emerge naturally, like systems.
+**When systems are being scaffolded in the same breath**, run the placement test
+(`references/workstreams.md` → "Where workstreams live"): a choice one of those
+systems will be built around is that system's research goal, not a workstream.
 
 ## Research before system scaffolding
 

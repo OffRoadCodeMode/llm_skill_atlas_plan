@@ -91,8 +91,9 @@ systems link to only when an edge needs it.
   `references/agents/research.md` → "Research goals").
 - **Add artifacts** — research docs, DRs, diagrams, requirements — in the relevant
   subfolder, linked (min 2 links) and (if claim-bearing) with frontmatter.
-  System-specific research goes in `<system>/research/`; general or
-  cross-cutting research goes in `project/conception/research/` or a workstream's
+  System-specific research — anything answering one of the system's research
+  goals — goes in `<system>/research/`; general or cross-cutting research goes
+  in `project/conception/research/` or a project-level workstream's
   `research/` folder. When a new open question
   is raised, log it in the system's `open-questions.md`; if it is blocking or
   significant, also add a link line to `project/overview/open-questions.md` (the
@@ -202,9 +203,11 @@ reference or migrate relevant docs from the workstreams.
 
 ### Not all workstreams lead to systems
 
-Some workstreams complete with just a decision (e.g. "decide PM tool" → DR-001:
-chose Notion). No system is needed — the outcome is a decision, not an artifact
-to build.
+Some workstreams complete with just a decision (e.g. "choose an accountant" →
+DR-001). No system is needed — the outcome is a decision, not an artifact to
+build. A choice a system will be built around is **not** a workstream: it is
+that system's research goal (see `references/workstreams.md` → "Placement
+test").
 
 ## Splitting a system
 

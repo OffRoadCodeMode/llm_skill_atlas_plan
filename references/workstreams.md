@@ -13,9 +13,20 @@ building a physical or software artifact with its own design lifecycle.
 Signals:
 
 - A chunk of work has decisions, research, and tasks.
-- It's a process to *complete* (e.g. "secure financing", "research vehicle
-  options", "choose a project management tool", "get electrical certification").
+- It's a process to *complete* (e.g. "secure financing", "get electrical
+  certification", "choose an accountant").
 - It doesn't need phase gates, a rich system INDEX, or AGENTS files.
+
+**Not a workstream: a decision a system is built around.** If the outcome is a
+choice that an existing (or about-to-exist) system will build on — which
+tracker the tracker-integration system integrates, which database the backend
+uses, which inverter the electrical system wires in — that research **is the
+system's research phase**: a research goal (`RG-XXX`) in the system INDEX,
+docs in `<system>/research/`, the DR in `<system>/design/decisions/`. Putting
+it in a separate workstream hides the system's research from its own phase
+gate and splits its decisions across two owners. Only when the process is a
+substantial named bundle of its own (many tasks, notes, several decisions) does
+it become a workstream — and then it is **nested** under that system.
 
 The `orchestrator` **recommends**; the user **confirms**. Workstreams emerge
 as needed — don't pre-create them "just in case".
@@ -25,18 +36,33 @@ as needed — don't pre-create them "just in case".
 Workstreams can live at two levels:
 
 - **Project-level** (`project/workstreams/<name>/`): processes not owned by any
-  single system (e.g. "secure financing", "choose PM tool", "research vehicle
-  options").
+  single system — they serve several systems, the whole project, or no system
+  exists or is foreseen (e.g. "secure financing", "research vehicle options"
+  before any vehicle system exists, "choose a PM tool for the team" when
+  nothing will be built around it).
 - **System-level / nested** (`project/systems/<system>/workstreams/<name>/`):
   processes owned by one system (e.g. "complete 3D CAD design" under the van
   system, "get electrical certification" under the electrical system).
 
-Same structure at both levels. When to nest: the process clearly belongs to
-one system. Routine internal work (a few tasks, some research) can stay in the
-system's existing `TASKS.md` and `research/` folder — a nested workstream is for
-a named process with its own bundle of tasks, research, decisions, and notes.
+**Placement test — ask in this order, at creation:**
 
-The agent **recommends** the appropriate level; the user **confirms**.
+1. *Does a system exist (or is one being scaffolded now) whose design depends
+   on the outcome?* → it's that system's research: a goal in its INDEX, docs in
+   its `research/`. Stop.
+2. *Is it still big enough to be its own named process?* → **nested**
+   workstream under that system, `feeds:` that system.
+3. *Does it serve several systems, the whole project, or no system?* →
+   project-level.
+
+Same structure at both levels. Routine internal work (a few tasks, some
+research) stays in the system's `TASKS.md` and `research/`.
+
+The agent **recommends** the level — stating the test result, e.g. *"this
+decides what tracker-integration integrates, so I'd make it tracker-integration's
+research goal rather than a workstream"* — and the user **confirms**. If a system
+is created later that a project-level workstream turns out to feed, **propose
+moving it** under that system (`git mv`, re-qualify its IDs as
+`<system>/<workstream>/DR-XXX`).
 
 ## Structure
 
@@ -94,8 +120,8 @@ created → active → complete
    this workstream's goal. Complete it? It feeds tracker-integration — does
    that close its research, shall I advance it to requirements?"*
 
-Not all workstreams lead to systems. "Decide PM tool" completes with a DR and
-that's it — the outcome is a decision, not an artifact to build.
+Not all workstreams lead to systems. "Choose an accountant" completes with a DR
+and that's it — the outcome is a decision, not an artifact to build.
 
 ## Workstream → System transitions
 
@@ -121,8 +147,11 @@ folder can reference or migrate relevant docs from the workstreams.
 
 ### Not all workstreams lead to systems
 
-Some workstreams complete with just a decision (e.g. "decide PM tool" → DR-001:
-chose Notion). No system is needed. The workstream is done.
+Some workstreams complete with just a decision (e.g. "choose a PM tool for the
+team" → DR-001: chose Notion, with nothing built around it). No system is
+needed. The workstream is done. (If something *will* be built around the
+choice — an integration, a sync — the choice belongs to that system's
+research; see "Not a workstream" above.)
 
 ## Relationship to overview/
 

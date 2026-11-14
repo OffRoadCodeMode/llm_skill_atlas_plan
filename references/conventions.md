@@ -359,6 +359,11 @@ Research is a folder that can live in three places:
   outside of — any system or workstream. Expect docs to migrate to a system or
   workstream as the project takes shape.
 
+**The owner of the research goal is the home** (see
+`references/agents/research.md` → "Research goals" and "Precedence"): research
+that answers a system's goal lives in that system, not in a sibling
+project-level workstream.
+
 `audit` (check 17) governs placement so `conception/research/` doesn't become a
 dumping ground — it flags docs that would be better placed in a specific system
 or workstream. See `references/agents/research.md` for the full research agent

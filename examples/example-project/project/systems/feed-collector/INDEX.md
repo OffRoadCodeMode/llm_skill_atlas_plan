@@ -24,8 +24,10 @@ fetch/parse core proves itself.
 
 ## Boundaries
 - Owns: feed fetching, parsing, dedup storage, digest composition.
-- Delegates: hosting/scheduling choice → `hosting-options` workstream; email
-  delivery → future system (not yet created).
+- Delegates: email delivery → future system (not yet created). Where the
+  whole project runs (hosting/scheduling) is a project-wide choice, tracked in
+  the project-level `hosting-options` workstream — not feed-collector's own
+  research, because future systems (email, scheduler) depend on it too.
 
 ## Origin / informed by
 Early feed-library survey: [rss-ecosystem](../../conception/research/rss-ecosystem.md).

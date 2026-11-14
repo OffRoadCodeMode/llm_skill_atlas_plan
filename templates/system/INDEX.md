@@ -26,7 +26,9 @@ phase: <current phase>                # domain-pack-defined; see references/doma
 [1–3 sentences on what this system does.]
 
 ## Boundaries
-[What this system owns vs what it delegates to other systems or sub-systems.]
+[What this system owns vs what it delegates to other systems or sub-systems.
+Don't delegate a decision this system is built around (e.g. "choosing the
+tool") to a separate workstream — that's this system's research goal.]
 
 ## Sub-systems
 [If this system has child systems, list them here with a one-line description.
