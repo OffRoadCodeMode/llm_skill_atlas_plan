@@ -4,6 +4,16 @@ All notable changes to the Atlas framework itself. Format: reverse chronological
 Bump the `version:` field in `SKILL.md` frontmatter (semver) for convention changes;
 a major bump signals breaking convention changes.
 
+## 1.5.2 — 2026-11-14
+
+Found dogfooding PackHound: the agent referred to artifacts by bare ID in chat
+("050–054 now, or discuss OQ-004"), leaving the user to work out what each
+was, which system it belonged to and where that system stood.
+
+- **Presentation** (`SKILL.md`): every artifact reference in chat states its
+  type, owner (system / sub-system / workstream) and the owner's current
+  phase — never a bare ID.
+
 ## 1.5.1 — 2026-11-14
 
 Found dogfooding PackHound: a "choose the tracker" workstream was created at

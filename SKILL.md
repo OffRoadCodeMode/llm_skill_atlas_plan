@@ -7,7 +7,7 @@ description: Project planning framework. Onboards any project (software,
   track decisions or ADRs, manage phases or workstreams, plan a build, spike
   an idea, or pick up a project after a break. Do not use for one-off drafts
   or general Q&A.
-version: 1.5.1
+version: 1.5.2
 tags: [planning, project-management, wiki, framework]
 ---
 
@@ -176,6 +176,15 @@ attention as the context window fills. To prevent drift:
 - Summarise file contents; don't dump raw markdown.
 - For status/dashboard queries, return a formatted summary.
 - For audits, report what was found and what was fixed/proposed.
+- **Every artifact reference in chat carries its context** — never a bare ID.
+  State the **type** (requirement, open question, decision, task, research
+  goal, risk, spike…), the **owner** (system / sub-system / workstream) and
+  the owner's **current phase**, e.g. "REQ-050–054 (non-functional
+  requirements, tracker-integration — requirements phase)" or "OQ-004 (open
+  question, tracker-integration — requirements phase; blocks REQ-009)". The
+  user may not hold the ID scheme in their head; a bare `OQ-004` forces a
+  lookup. In files, the qualified-ID rule in `references/conventions.md`
+  still applies.
 - Onboard conversationally: open with the session-one orientation (framework
   nouns + a generic mature structure), then one question at a time. See
   `references/onboarding.md` → "Session-one intro".
