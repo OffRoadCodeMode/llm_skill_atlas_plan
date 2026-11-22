@@ -7,7 +7,7 @@ description: Project planning framework. Onboards any project (software,
   track decisions or ADRs, manage phases or workstreams, plan a build, spike
   an idea, or pick up a project after a break. Do not use for one-off drafts
   or general Q&A.
-version: 1.5.2
+version: 1.6.0
 tags: [planning, project-management, wiki, framework]
 ---
 
@@ -120,6 +120,7 @@ question. See `references/agents/research.md` → "Research goals".
 | Capture a significant decision | `references/agents/decision-record.md` (+ row in `overview/DECISIONS.md`) |
 | Create a diagram (layout, schematic, plan, system map) | `references/agents/diagram.md` |
 | Run / conclude a technical spike (de-risk a component) | `references/domains/<active-domain>/spikes.md` (software pack) |
+| Decide where the plan and each system's code live; suggest a new repo | `references/domains/software/repos.md` (software pack) |
 | Check integrity / advance a phase / reconcile drift | `references/agents/audit.md` |
 | Maintain indexes, suggest new systems, delegate | `references/agents/orchestrator.md` |
 | Modify Atlas itself | `references/governance.md` |

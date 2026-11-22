@@ -4,6 +4,18 @@ All notable changes to the Atlas framework itself. Format: reverse chronological
 Bump the `version:` field in `SKILL.md` frontmatter (semver) for convention changes;
 a major bump signals breaking convention changes.
 
+## 1.6.0 — 2026-11-22
+
+Found dogfooding PackHound: apps split across several repos (frontend,
+backend, services) had no place in the plan to say which repo holds which
+system, and nothing prompted the question of when a new repo is warranted.
+
+- **Repos** (software pack, new `references/domains/software/repos.md`):
+  a dedicated plan repo per project; `repo:` frontmatter on each system
+  INDEX.md and a **Repo** column on the dashboard Systems table, maintained
+  inline and checked by audit; repo-emergence criteria — the agent
+  recommends a new repo, the user confirms, recorded as a DR.
+
 ## 1.5.2 — 2026-11-14
 
 Found dogfooding PackHound: the agent referred to artifacts by bare ID in chat

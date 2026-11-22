@@ -2,7 +2,9 @@
 
 A **living taxonomy**. Starts minimal and grows from usage. A system's type informs
 which template subfolders it needs and how its "External Links" column reads (code
-repos, etc.). A system can carry more than one type.
+repos, etc.). A system can carry more than one type. Which repo holds a system
+(`repo:` frontmatter, dashboard **Repo** column) and when to suggest a new repo:
+`repos.md`.
 
 | Type | Typical of | Common subfolders |
 |------|-----------|-------------------|
