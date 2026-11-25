@@ -4,6 +4,37 @@ All notable changes to the Atlas framework itself. Format: reverse chronological
 Bump the `version:` field in `SKILL.md` frontmatter (semver) for convention changes;
 a major bump signals breaking convention changes.
 
+## 1.7.0 — 2026-11-25
+
+Found dogfooding PackHound (after studying Matt Pocock's skills,
+github.com/mattpocock/skills, MIT, `6f7f783`): one-question-at-a-time
+interviews left decisions implicit and asked the user for facts the agent
+could look up; the glossary existed only as a name; feature specs had no
+place for test seams, out-of-scope or the agreed implementation shape; every
+choice got a DR with no sense of how much it needed; and coding standards
+had no home in the plan.
+
+- **Interview** (new `references/agents/interview.md`): onboarding and every
+  plan change question the user in rounds over a design tree's frontier,
+  numbered, each with a recommended answer that "yes" accepts; facts are
+  looked up (or delegated), decisions are asked; the session ends on a
+  confirmed shared understanding and the write-up happens in the same
+  session. Onboarding and `SKILL.md` point to it.
+- **Glossary** (new `templates/glossary.md`; `conventions.md` → "Glossary"):
+  format (term, one or two sentences, `_Avoid_`, bold cross-references, no
+  implementation details) and the discipline of challenging and sharpening
+  terms during interviews.
+- **DR bar** (`agents/decision-record.md` → "The bar"): hard to reverse,
+  surprising without context, a real trade-off. All three: a full DR; one or
+  two: a short DR; none: no DR, a note in the task or spec.
+- **Standards** (`conventions.md` → "Standards"; software pack
+  `templates/coding-standards.md`): `project/standards/` in the plan, created
+  on demand; systems may tighten, never relax; a "Checked" section lists the
+  machine-checked rules.
+- **Feature spec** (software pack template): Out of scope, Implementation
+  decisions, Testing decisions (test seams), Context pointers, Merge Danger
+  (initial); a longer user-story list.
+
 ## 1.6.0 — 2026-11-22
 
 Found dogfooding PackHound: apps split across several repos (frontend,

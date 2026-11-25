@@ -102,6 +102,7 @@ my-project-planning/
 │   │       ├── TASKS.md
 │   │       └── decisions/
 │   │           └── DR-001.md
+│   ├── standards/                 # …created on demand: standards the work must meet (e.g. coding-standards.md)
 │   ├── overview/                  # Cross-project roll-ups — maintained inline, verified by audit
 │   │   ├── TASKS.md               # Global task roll-up: full mirror of every system/workstream TASKS.md
 │   │   ├── DECISIONS.md           # Index of every Decision Record (+ pre-DR conflict scan)

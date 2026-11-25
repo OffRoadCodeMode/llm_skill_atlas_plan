@@ -1,7 +1,10 @@
 # Agent: decision-record
 
-**Build first. Verb: Decide.** Captures every choice as a stand-alone file — no
-tiers, no threshold friction. If a choice was made, write a Decision Record.
+**Build first. Verb: Decide.** Captures every real choice as a stand-alone
+file, no tiers and no ceremony. If a direction was locked in, write a Decision
+Record; the bar below sets how much it needs. Choices made in an interview
+(`references/agents/interview.md`) are written up in the same session the
+user confirms them.
 
 ## Format
 
@@ -14,6 +17,29 @@ consequences. Same format, same location — just varies in length.
 
 **Rule of thumb:** if you changed something or locked in a direction, it gets a DR.
 Two sentences of rationale is fine. The DR is the capture mechanism, not a barrier.
+
+## The bar: how much a DR needs
+
+Test the choice against three conditions (adapted from Matt Pocock's ADR bar,
+github.com/mattpocock/skills, MIT, `6f7f783`):
+
+1. **Hard to reverse:** changing your mind later costs something real.
+2. **Surprising without context:** a future reader would wonder "why on earth
+   did they do it this way?"
+3. **A real trade-off:** there were genuine alternatives and one was picked
+   for specific reasons.
+
+- **All three** → a full DR: context, the options considered (including the
+  rejected ones a reader would otherwise re-propose), the decision, and its
+  consequences.
+- **One or two** → a short DR: one paragraph of context, decision and reason.
+- **None** (easy to undo, unsurprising, no real alternative: "we did the
+  obvious thing") → no DR. Note it in the task or spec it belongs to.
+
+Typical full DRs: architectural shape, how two systems integrate, choices with
+lock-in (a database, a vendor, a deployment target), boundary and scope
+decisions (the explicit no-s count), deliberate deviations from the obvious
+path, and constraints invisible in the artifacts themselves.
 
 ## DR numbering
 

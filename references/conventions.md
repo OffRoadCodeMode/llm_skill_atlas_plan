@@ -33,6 +33,8 @@ my-project-planning/
 │   │           ├── decisions/            # DR-XXX.md (same format as system DRs)
 │   │           ├── research/             # Research docs specific to this workstream
 │   │           └── (open-questions.md / risks.md — created on demand)
+│   ├── standards/             # Created on demand: the standards the work must meet
+│   │   └── (coding-standards.md, …) # see "Standards" below
 │   ├── overview/
 │   │   ├── TASKS.md           # Global task roll-up — full mirror, maintained inline
 │   │   ├── DECISIONS.md       # Index of every Decision Record, maintained inline
@@ -89,6 +91,27 @@ other overview registers are **created on demand** — first shared term
 (glossary), first cross-cutting question, first risk, first cost, first
 relationship edge (system-map). Empty registers are noise, and noise is what
 makes a planning repo unreadable.
+
+## Glossary
+
+`project/overview/glossary.md` (template: `templates/glossary.md`) is the
+project's one shared language: each term, what it **is** in one or two
+sentences, the synonyms to avoid. It is created with the first settled term
+and updated in the same action as the conversation that settles one
+(`references/agents/interview.md` → "Sharpen the language as you go"). Every
+other artifact uses its terms; an artifact that needs a new term adds it.
+No implementation details: behaviour is in specs, choices are DRs.
+
+## Standards
+
+`project/standards/` holds the standards the project's work must meet,
+versioned with the plan like everything else, so the people and agents doing
+the work read the standards of the plan revision they build against. It is
+created on demand with the first standard. Systems may **tighten** a
+project standard in their own folder (`systems/<system>/standards.md`); they
+never relax it. A standard says which of its rules a machine checks (and
+with what); the rest are checked by review. The software pack ships
+`templates/coding-standards.md`.
 
 ## Obsidian
 
@@ -191,7 +214,7 @@ NOTES) also use frontmatter with `type: workstream`:
 title: <artifact title>
 created: YYYY-MM-DD
 updated: YYYY-MM-DD          # best-effort; git history is the real source of truth
-type: research | decision | requirement | comparison | design
+type: research | decision | requirement | comparison | design | glossary | standards
 status: fresh | stale | superseded
 confidence: high | medium | low
 contested: true             # only when there are unresolved contradictions

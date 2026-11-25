@@ -7,7 +7,7 @@ description: Project planning framework. Onboards any project (software,
   track decisions or ADRs, manage phases or workstreams, plan a build, spike
   an idea, or pick up a project after a break. Do not use for one-off drafts
   or general Q&A.
-version: 1.6.0
+version: 1.7.0
 tags: [planning, project-management, wiki, framework]
 ---
 
@@ -117,7 +117,10 @@ question. See `references/agents/research.md` → "Research goals".
 | Know the phases + exit gates for this project; check whether a gate is met (at resume, end of session, after a DR / spike / workstream closes) | `references/domains/<active-domain>/phases.md` |
 | Start research / set what it must decide | `references/agents/research.md` (section "Research goals") |
 | Log what happened this session | `references/agents/session-log.md` |
-| Capture a significant decision | `references/agents/decision-record.md` (+ row in `overview/DECISIONS.md`) |
+| Interview the user before a plan change (onboarding, new system or feature, plan revision, re-opened decision) | `references/agents/interview.md` |
+| Capture a significant decision (and how much it needs: the DR bar) | `references/agents/decision-record.md` (+ row in `overview/DECISIONS.md`) |
+| Define or sharpen a project term | `references/agents/interview.md` → "Sharpen the language as you go"; `templates/glossary.md` |
+| Write the project's working standards (software: coding standards) | `references/conventions.md` → "Standards"; `references/domains/software/templates/coding-standards.md` |
 | Create a diagram (layout, schematic, plan, system map) | `references/agents/diagram.md` |
 | Run / conclude a technical spike (de-risk a component) | `references/domains/<active-domain>/spikes.md` (software pack) |
 | Decide where the plan and each system's code live; suggest a new repo | `references/domains/software/repos.md` (software pack) |
@@ -187,8 +190,9 @@ attention as the context window fills. To prevent drift:
   lookup. In files, the qualified-ID rule in `references/conventions.md`
   still applies.
 - Onboard conversationally: open with the session-one orientation (framework
-  nouns + a generic mature structure), then one question at a time. See
-  `references/onboarding.md` → "Session-one intro".
+  nouns + a generic mature structure), then one open question, then interview rounds. See
+  `references/onboarding.md` → "Session-one intro" and
+  `references/agents/interview.md`.
 - **On onboarding completion, show the concrete output** — the generated file
   tree and the mission file — and ask the user to confirm the mission before
   building anything on it. See `references/onboarding.md` → "Finish".

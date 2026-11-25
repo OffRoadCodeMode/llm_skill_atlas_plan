@@ -16,8 +16,8 @@ onboarding finish.
 
 The user has never seen Atlas work. Before the first interview question, deliver
 a short orientation so their answers land in the right vocabulary. **Keep it
-tight: one screen, five short blocks plus one tree.** Then the interview begins
-(one question at a time). Adapt the wording; cover these beats:
+tight: one screen, five short blocks plus one tree.** Then the interview begins:
+one open question first, then rounds (`references/agents/interview.md`). Adapt the wording; cover these beats:
 
 1. **First-use framing + registry.** *"As this appears to be your first time
    using Atlas, here is a quick run down of how it works. Welcome to Atlas, the
@@ -108,7 +108,9 @@ Ask the user which fits, or infer from scope.
 
 ### Full onboarding (complex projects)
 
-Guided interview — **one question at a time**, conversationally. Cover:
+Guided interview in **rounds** (`references/agents/interview.md`): open with
+the one broad question, then ask the frontier, each question numbered with a
+recommended answer; look facts up instead of asking for them. Cover:
 
 - **Idea & mission** — what is this, and why does it matter? What's the goal?
 - **Value proposition** — who benefits, and how?
@@ -120,7 +122,8 @@ Guided interview — **one question at a time**, conversationally. Cover:
   enough project context exists (see `references/governance.md`).
 
 Gather enough context to *recommend* systems — **do not create system folders
-yet**. Write `mission.md` and the shared scaffold first.
+yet**. Terms the user settles along the way start the glossary
+(`templates/glossary.md`). Write `mission.md` and the shared scaffold first.
 
 ## What to generate (both modes)
 
