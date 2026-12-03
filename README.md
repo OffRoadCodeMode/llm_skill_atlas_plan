@@ -159,6 +159,7 @@ references/           All support files (guides, agents, domain packs, changelog
   domains/            Pluggable domain packs (software, general)
 templates/            Generic document + system-folder templates
 examples/             A small filled-in example planning repo (what Atlas output looks like)
+future/               Proposed improvements, not yet part of the framework (not loaded by agents)
 ```
 
 ## Packaging a release
