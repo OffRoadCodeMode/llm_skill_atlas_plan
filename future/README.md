@@ -18,3 +18,4 @@ One file per proposal, with:
 | Proposal | Status | Origin |
 |----------|--------|--------|
 | [Devil's advocate](devils-advocate.md) — opt-in idea challenge after onboarding and at selected gates | idea | CIA onboarding, 2026-12-03 |
+| [Roadmap and releases](roadmap-releases.md) — MVP / release 1, 2, 3 feature slices and a roadmap artifact | idea | CIA planning, 2026-12-03 |
