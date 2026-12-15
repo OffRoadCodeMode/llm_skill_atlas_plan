@@ -1,6 +1,6 @@
 # Proposal: roadmap and releases (MVP, phase 1, phase 2 …)
 
-- **Status:** idea — needs fleshing out
+- **Status:** implemented in Atlas 2.0.0 (see `skills/atlas-mvp/`, `shared/templates/mvp.md`)
 - **Origin:** CIA planning, 2026-12-03. The user brain-dumped a 19-item
   "dream feature list" (the post-funding end state) and needed a structure to
   say which features land in the MVP, which in phase 1, phase 2, phase 3, and

@@ -1,200 +1,124 @@
-# Atlas: a planning framework, delivered as a portable LLM skill
+# Atlas 2.0: a planning framework, delivered as 15 composable LLM skills
 
-**Atlas** turns a plain folder into a **goal-directed planning wiki**: it onboards
-a project, defines its mission, lets *systems* emerge as you understand the work,
-moves them through phase gates with evidence, captures decisions, logs sessions
-for continuity, and audits itself for integrity. It works for **any project**
-(software, a business launch, a research paper, a van conversion) via swappable
-**domain packs**.
+**Atlas** turns a plain folder into a **goal-directed planning wiki**: it
+onboards a project, defines its mission, shapes an MVP slice, lets *systems*
+emerge as you understand the work, moves them through phase gates with
+evidence, captures decisions, logs sessions for continuity, hands planning
+off to a dev tracker, and reconciles shipped reality back into the plan.
+It works for **any project** via swappable **domain packs** (`software`,
+`general`).
 
-**Systems** are things you build (with phases, design, artifacts). **Workstreams**
-are processes you complete (with tasks, research, decisions, notes, but no phase
-gates). Workstreams can be project-level or nested inside a system. See
-`references/workstreams.md`.
+**Systems** are things you build (phases, design, artifacts). **Workstreams**
+are processes you complete (tasks, research, decisions — no gates).
+Everything traces to `project/mission.md`. Output is **portable markdown**:
+standard relative links, Mermaid, YAML frontmatter.
 
-Output is **portable markdown**: standard relative links, Mermaid diagrams, YAML
-frontmatter. It renders well everywhere and shines in Obsidian, but requires no
-particular viewer.
+> Atlas descends from the **LLM Wiki** lineage (Karpathy; Nous `llm-wiki`)
+> but diverges: forward-looking, `system × phase` organised, and split into
+> single-purpose skills so only the verb in play costs context.
 
-> Atlas descends from the **LLM Wiki** lineage (Karpathy; Nous `llm-wiki`;
-> `llm-wiki-compiler`) but diverges: it is *forward-looking* and organised by
-> `system × phase`, where everything traces to `mission.md`. It records **choices
-> and blocking unknowns**, not just facts.
+## The 15 skills
+
+| User-invoked (`/atlas-*`, zero always-on cost) | Purpose |
+|---|---|
+| `atlas` | Router — main flow, on-ramps, host table |
+| `atlas-new` | Onboard a project (greenfield + brownfield `baseline.md`) |
+| `atlas-resume` | Session start orientation & closeout (≤60-line CURRENT_STATE cap) |
+| `atlas-mvp` | Shape/re-baseline `project/MVP.md` (Sharp Frontier, Fog of War, Estimate Headroom) |
+| `atlas-challenge` | Opt-in Devil's Advocate red-team |
+| `atlas-questionnaire` | Async stakeholder discovery from blocking OQs |
+| `atlas-handoff` | Pointer-only handoff doc / PackHound pre-G0 readiness check |
+| `atlas-audit` | Read-only integrity, drift, gate & conflict check (runs `atlas-check.py`) |
+
+| Model-invoked (reachable by model + other skills) | Purpose |
+|---|---|
+| `atlas-decision` | Capture/supersede DRs (`DR-NNN-<slug>.md`, `commitment:`) |
+| `atlas-oq` | Log/triage/resolve open questions |
+| `atlas-research` | Goal-driven research (`RG-NNN`) |
+| `atlas-system` | Create/advance/split/retire systems & sub-systems |
+| `atlas-workstream` | Create/advance/complete process workstreams |
+| `atlas-design` | Architecture, contracts, `FEAT-NNN` specs, diagrams, spikes |
+| `atlas-sync` | Reconcile shipped reality back into the plan |
+
+All skills read the shared core (`shared/` — conventions, interview,
+governance, changelog, `hosts/`, `domains/`, `templates/`), referenced as
+`../_atlas/…` when installed.
 
 ## Install
 
-Atlas is a **host-agnostic skill**: a `SKILL.md` plus reference/template files.
-It works with any LLM agent that can read files — host-specific tooling
-(Hermes, Devin CLI/Windsurf, anything else) is adapted via
-`references/hosts/<host>.md`. Install it once into your agent's skills directory
-and share it across all your projects. Do **not** copy it into each project.
+### Interactive hosts (symlink or copy)
 
 ```bash
-# Hermes
-git clone <this-repo> ~/.hermes/skills/atlas
-# (or just ask Hermes to install the skill from this repo URL)
-
-# Devin CLI / Windsurf (global, all projects)
-git clone <this-repo> ~/.config/devin/skills/atlas
-
-# Devin CLI / Windsurf (single project, committed with the repo)
-git clone <this-repo> <project>/.devin/skills/atlas
+scripts/link-skills.sh --host devin            # ~/.config/devin/skills (default)
+scripts/link-skills.sh --host claude|codex|cursor|all
+scripts/link-skills.sh --dir <project>/.devin/skills --copy   # project-local
+# --dry-run previews; --force replaces existing non-symlink targets
 ```
 
-**Any other agent / IDE:** clone anywhere and tell your LLM:
-*"Read the Atlas skill folder at `<path>` and follow it."*
-Skill file paths in `SKILL.md` are relative to the skill's install directory.
+This links `shared/` → `<dest>/_atlas` and each `skills/atlas*` →
+`<dest>/<skill>`. User-invoked skills carry `triggers: [user]` /
+`disable-model-invocation: true` — only a human typing `/atlas-*` fires them.
 
-## Use
-
-1. Open (or create) the planning repo you want to work in; it can be empty.
-2. Invoke the skill (`/atlas` where slash commands are supported), ask your agent
-   to plan your project (the skill loads on matching intent), or point your
-   IDE's LLM at the skill folder.
-3. Atlas loads its **host file** (`references/hosts/<host>.md`) to learn what
-   tools this environment offers, then reads `SKILL.md` →
-   `references/conventions.md` → `references/onboarding.md`, and **onboards**
-   (no `project/` yet) or **resumes** (reads `DASHBOARD.md`, `CURRENT_STATE.md`,
-   `mission.md`). First run opens with a short orientation — what missions,
-   systems, workstreams, decisions, and roll-ups are — before the interview.
-
-Atlas **generates** the `project/` and `sessions/` structure at runtime from the
-templates in this skill. Your planning repo contains only that generated content,
-never a copy of Atlas.
-
-## What it outputs
-
-Atlas writes plain markdown into your planning repo — and keeps it **sparse**:
-day one is ~7 files, everything else emerges on demand. A software project a
-little way into planning might look like this:
-
-```
-my-project-planning/
-├── AGENTS.md                     # Root rules (records the Atlas version used)
-├── project/
-│   ├── DASHBOARD.md              # Scoreboard: phase per system, workstreams, next milestones
-│   ├── mission.md                # The anchor: everything traces back here
-│   ├── systems/
-│   │   ├── your-system-1/
-│   │   │   ├── INDEX.md           # System entry file: identity (type, purpose, phase) + contents
-│   │   │   ├── open-questions.md  # Optional register, created on demand
-│   │   │   ├── risks.md           # Optional register, created on demand
-│   │   │   ├── costs.md           # Optional register, created on demand
-│   │   │   ├── research/
-│   │   │   │   └── orchestration-patterns.md
-│   │   │   ├── design/
-│   │   │   │   ├── decisions/
-│   │   │   │   │   └── DR-001.md   # A Decision Record with context + consequences
-│   │   │   │   └── diagrams/
-│   │   │   │       └── architecture.md   # Mermaid diagram
-│   │   │   ├── TASKS.md
-│   │   │   └── workstreams/        # Optional: nested workstreams owned by this system
-│   │   │       └── cad-design/
-│   │   │           ├── INDEX.md
-│   │   │           └── TASKS.md
-│   │   └── your-system-2/         # A second system, lighter so far
-│   │       ├── INDEX.md
-│   │       └── research/
-│   │           └── approach-options.md
-│   ├── workstreams/               # Project-level workstreams (processes to complete)
-│   │   └── financing/
-│   │       ├── INDEX.md
-│   │       ├── TASKS.md
-│   │       └── decisions/
-│   │           └── DR-001.md
-│   ├── standards/                 # …created on demand: standards the work must meet (e.g. coding-standards.md)
-│   ├── overview/                  # Cross-project roll-ups — maintained inline, verified by audit
-│   │   ├── TASKS.md               # Global task roll-up: full mirror of every system/workstream TASKS.md
-│   │   ├── DECISIONS.md           # Index of every Decision Record (+ pre-DR conflict scan)
-│   │   ├── open-questions.md      #   …created on demand: cross-system questions + per-system index
-│   │   ├── risks.md               #   …created on demand: project-wide risks + per-system index
-│   │   ├── costs.md               #   …created on demand: project-wide cost register / budget
-│   │   ├── glossary.md            #   …created on demand: shared terminology
-│   │   └── system-map.md          #   …created on demand: Mermaid graph + relationship register
-│   └── conception/                # Pre-system space
-│       └── research/              # Early / whole-project exploration, before systems exist
-└── sessions/
-    ├── CURRENT_STATE.md           # Rolling "where are we now" for cold starts
-    ├── conflicts/                 # Auto-generated decision conflict reports (CONFLICT-XXX.md)
-    └── week-01/
-        └── 2026-07-25.md          # Incremental daily log
-```
-
-Notes on the output:
-
-- **Day one is ~7 files** (`AGENTS.md`, `DASHBOARD.md`, `mission.md`,
-  `overview/TASKS.md`, `overview/DECISIONS.md`, `CURRENT_STATE.md`, one session
-  log). There are **no placeholder files** — no empty register templates, no
-  map-of-content indexes; container folders appear with their first content.
-- **Systems are folders that emerge**, each tracking its own phase and decisions.
-  A non-software project would have different systems (e.g. `electrical`,
-  `plumbing` for a van conversion) driven by its **domain pack**.
-- **Only what's needed exists.** Subfolders like `research/`, `design/`, and
-  registers like `risks.md`/`costs.md` appear when a system actually needs them;
-  overview registers appear with the first term, question, risk, cost, or edge.
-- **Systems can relate.** `overview/system-map.md` holds a Mermaid graph +
-  register of how systems connect (APIs, event streams, shared data; or power,
-  physical adjacency for a physical build), and each system mirrors its own
-  edges. So you can answer "if I change X, what's affected?"
-- **Roll-ups are maintained inline, not regenerated.** Any change to a local
-  register (task tick, risk, decision, cost) is mirrored into its `overview/`
-  roll-up in the same action — so the whole-project picture is always current.
-  `audit` verifies the mirrors and reports drift; it never rewrites content.
-- **Everything cross-links** with standard relative markdown links, so it browses
-  cleanly in GitHub, VS Code, Obsidian, or any markdown viewer.
-
-## What's in the skill
-
-```
-SKILL.md              Machine entry point (router + activation prompt)
-references/           All support files (guides, agents, domain packs, changelog)
-  hosts/              Host adapters (one per agent environment) — tool mappings per environment
-  conventions.md      INDEX/AGENTS/frontmatter/links/git rules
-  onboarding.md       Quick-start and full onboarding flows
-  system-lifecycle.md How systems are created, evolved, split, retired
-  session-continuity.md Session logging, cold-start, weekly roll-up
-  governance.md       Rules for modifying Atlas itself
-  changelog.md        Framework change log
-  agents/             Generic agents (orchestrator, session-log, decision-record, audit, ...)
-  domains/            Pluggable domain packs (software, general)
-templates/            Generic document + system-folder templates
-examples/             A small filled-in example planning repo (what Atlas output looks like)
-future/               Proposed improvements, not yet part of the framework (not loaded by agents)
-```
-
-## Packaging a release
-
-The distributable zip is built from git — one command, always reproducible.
-It produces the required single-top-level-folder layout (`atlas/…`), with no
-git metadata; `.gitattributes` keeps dotfiles out via `export-ignore`:
+### Self-contained bundle (autonomous hosts)
 
 ```bash
-git archive --format=zip --prefix=atlas/ HEAD -o atlas-<version>.zip
+scripts/bundle-skills.sh --target packhound --out <dir> --clean
+# also: devin|claude|codex|generic
 ```
 
-Upload that zip to the marketplace of choice (e.g. Agensi — validated for its
-security scan: no secrets, no binaries, text-only).
+Each `<out>/<skill>/` gets `references/_atlas/` vendored in and
+`../_atlas/` links rewritten. `--target packhound` **strips** the user
+triggers so autonomous CEO/PM/Audit roles can invoke every skill; vendored
+bundles are read-only with a gated `atlas-upstream` feedback loop
+(`shared/hosts/packhound.md`).
+
+### Any other agent
+
+Clone anywhere and tell your LLM: *"Read `skills/atlas/SKILL.md` at `<path>`
+and follow it."*
+
+## Validate
+
+```bash
+python3 scripts/check-frontmatter.py                    # repo: 15 skills, version, split, links
+python3 scripts/check-frontmatter.py --bundle <dir> --target packhound
+python3 scripts/atlas-check.py <plan-repo> [--strict]   # plan health: links, caps, DR/FEAT checks
+```
+
+Zero dependencies: bash + Python 3 stdlib only — no Node.
+
+## Upgrading from Atlas 1.x
+
+v2.0 is a **breaking restructure** (one skill → 15). Projects stamped
+`atlas: 1.x` keep working: legacy `DR-NNN.md` names are tolerated, and
+`/atlas-audit` detects the old stamp and offers guided migration
+(`conception/research/` → `project/research/`, `commitment:` on DRs,
+`MVP.md`/`out-of-scope.md` on demand, FEAT rows out of `TASKS.md`). History:
+`shared/changelog.md`.
+
+## What's in the repo
+
+```
+skills/               15 skills, each SKILL.md + agents/openai.yaml
+shared/               VERSION, conventions, interview, governance, changelog,
+                      hosts/, domains/{software,general}/, templates/
+scripts/              link-skills.sh, bundle-skills.sh,
+                      check-frontmatter.py, atlas-check.py
+examples/             example-project (passes atlas-check clean)
+future/               Proposals (multi-skill restructure implemented in 2.0.0)
+```
 
 ## Status
 
-Current version: see the `version:` field in `SKILL.md` frontmatter; history in
-`references/changelog.md`. Built minimal-but-complete (principle: *prove before scaling*). The
-critical agents (`session-log`, `decision-record`, `audit`, `diagram`) are fully
-specified; others are lighter and grow as pain is felt.
+Current version: `shared/VERSION` (**2.0.0**); history in
+`shared/changelog.md`.
 
 ## Contributing
 
-**Domain packs** and **host adapters** are the two extension points:
-
-- A domain pack tailors Atlas to a kind of project (phases, system types,
-  templates) — add it under `references/domains/<name>/`.
-- A host adapter teaches Atlas one agent environment's tools — add it under
-  `references/hosts/<host>.md` and register it in the `SKILL.md` host table.
-
-If either could help others, submit a PR. See `references/governance.md` for
-both processes.
+Domain packs go under `shared/domains/<name>/`, host adapters under
+`shared/hosts/<host>.md`. Rules: `shared/governance.md`. Run
+`scripts/check-frontmatter.py` before committing skill changes.
 
 ## License
 
-Atlas Personal License — use in unlimited projects with any agent; no
-redistribution, resale, or public sharing. See [LICENSE](LICENSE).
+Atlas Personal License — see [LICENSE](LICENSE).

@@ -1,6 +1,6 @@
 # Proposal: devil's advocate (idea challenge)
 
-- **Status:** idea — needs fleshing out
+- **Status:** implemented in Atlas 2.0.0 (see `skills/atlas-challenge/`)
 - **Origin:** CIA onboarding, 2026-12-03. The user asked the agent to play
   devil's advocate on whether the idea was worth building, right after the
   mission was confirmed. It proved useful: it changed how the mission described

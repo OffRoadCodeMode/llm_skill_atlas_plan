@@ -7,7 +7,7 @@
 
 | DR | Owner | Decision | Created | Link |
 |----|-------|----------|---------|------|
-| DR-001 | feed-collector | SQLite for the dedup store | 2026-10-23 | [DR-001](../systems/feed-collector/design/decisions/DR-001.md) |
+| DR-001 | feed-collector | SQLite for the dedup store | 2026-10-23 | [DR-001](../systems/feed-collector/design/decisions/DR-001-sqlite-dedup-store.md) |
 
 ## Superseded
 

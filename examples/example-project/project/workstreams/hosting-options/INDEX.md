@@ -21,5 +21,3 @@ Completes with a decision (hosting DR), not a system — no build lifecycle here
 - [Notes](NOTES.md)
 
 ## Folders
-- [Research](research/)
-- [Decisions](decisions/)

@@ -30,13 +30,13 @@ fetch/parse core proves itself.
   research, because future systems (email, scheduler) depend on it too.
 
 ## Origin / informed by
-Early feed-library survey: [rss-ecosystem](../../conception/research/rss-ecosystem.md).
+Early feed-library survey: [rss-ecosystem](../../research/rss-ecosystem.md).
 Spike: [feed-parse-benchmark](spikes/feed-parse-benchmark/spec.md).
 
 ## Research goals
 | ID | We are researching to decide… | Status | Answered by |
 |----|--------------------------------|--------|-------------|
-| RG-001 | Where deduplicated entries are stored | answered | [DR-001](design/decisions/DR-001.md) |
+| RG-001 | Where deduplicated entries are stored | answered | [DR-001](design/decisions/DR-001-sqlite-dedup-store.md) |
 
 ## Relationships
 None yet — only system in the project.

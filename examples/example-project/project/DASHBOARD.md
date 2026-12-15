@@ -2,7 +2,7 @@
 
 > Last updated: 2026-10-24
 > Domain: software
-> atlas: 1.1.0
+> atlas: 2.0.0
 
 ## Systems
 
@@ -21,4 +21,4 @@
 - First scheduled digest email sent | target: 2026-11-15 | system: feed-collector
 
 ## Roll-ups — see overview/
-- [Global task list](overview/TASKS.md) · [Decisions](overview/DECISIONS.md)
+- [MVP & releases](MVP.md) · [Global task list](overview/TASKS.md) · [Decisions](overview/DECISIONS.md)

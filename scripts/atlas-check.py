@@ -1,0 +1,1 @@
+../shared/scripts/atlas-check.py
