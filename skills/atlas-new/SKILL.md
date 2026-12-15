@@ -1,6 +1,7 @@
 ---
 name: atlas-new
-description: Onboard a project into the Atlas planning framework — greenfield
+description: >
+  Onboard a project into the Atlas planning framework — greenfield
   or brownfield. Creates mission.md, DASHBOARD.md, CURRENT_STATE.md, the
   projects registry entry, and stamps atlas: 2.0.0. Use when starting
   planning for a project with no project/ folder yet.

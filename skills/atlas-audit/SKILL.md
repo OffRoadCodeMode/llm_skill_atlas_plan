@@ -1,6 +1,7 @@
 ---
 name: atlas-audit
-description: Read-only integrity, drift, gate, and conflict check for an
+description: >
+  Read-only integrity, drift, gate, and conflict check for an
   Atlas project. Runs `../_atlas/scripts/atlas-check.py` (Tier 1 mechanical), then
   semantic checks (Tier 2) and DR conflict detection (Tier 3). Detects
   atlas: 1.x projects and offers guided migration. Never mutates project

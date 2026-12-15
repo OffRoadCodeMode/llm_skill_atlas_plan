@@ -1,6 +1,7 @@
 ---
 name: atlas-oq
-description: Log, triage, or resolve open questions (OQ-NNN) in an Atlas
+description: >
+  Log, triage, or resolve open questions (OQ-NNN) in an Atlas
   project. Handles the blocks: tag, inline overview/open-questions.md sync,
   and stale-OQ triage against recent DRs. Use whenever an unresolved
   question appears or gets answered.

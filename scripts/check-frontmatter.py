@@ -62,6 +62,14 @@ def check_repo(root):
             err(errors, f"{name}: frontmatter name '{fm.get('name')}' != dir")
         if fm.get("version") != version:
             err(errors, f"{name}: version '{fm.get('version')}' != shared/VERSION '{version}'")
+        # Catch unquoted ': ' inside plain multi-line YAML scalars (breaks strict YAML parsers)
+        fm_block = text[4:text.find("\n---", 3)].splitlines()
+        in_block_scalar = False
+        for ln in fm_block:
+            if not ln.startswith(" "):
+                in_block_scalar = ln.rstrip().endswith((">", "|", ">-", "|-"))
+            elif not in_block_scalar and ": " in ln:
+                err(errors, f"{name}: unquoted ': ' in plain multiline YAML scalar: {ln.strip()}")
         is_user = name in USER_INVOKED
         has_trig = "triggers: [user]" in text
         has_dmi = re.search(r"^disable-model-invocation:\s*true", text, re.M) is not None

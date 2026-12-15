@@ -1,6 +1,7 @@
 ---
 name: atlas-sync
-description: Reconcile implemented reality back into the Atlas plan —
+description: >
+  Reconcile implemented reality back into the Atlas plan —
   reads Delivery: lines, release summaries, and git history; updates
   MVP.md progress and estimate headroom, DASHBOARD.md, system INDEX.md;
   proposes met phase advances; flags DR/contract/OQ divergence for human
