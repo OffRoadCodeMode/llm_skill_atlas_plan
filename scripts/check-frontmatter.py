@@ -12,7 +12,7 @@ USER_INVOKED = {"atlas", "atlas-new", "atlas-resume", "atlas-mvp",
                 "atlas-audit"}
 MODEL_INVOKED = {"atlas-decision", "atlas-oq", "atlas-research",
                  "atlas-system", "atlas-workstream", "atlas-design",
-                 "atlas-sync"}
+                 "atlas-sync", "atlas-issues"}
 ALL = USER_INVOKED | MODEL_INVOKED
 
 def err(e, msg): e.append(msg)
@@ -150,7 +150,7 @@ def main():
         for e in errors:
             print("  ERROR " + e)
         sys.exit(1)
-    print(f"check-frontmatter [{label}]: OK — all 15 skills valid")
+    print(f"check-frontmatter [{label}]: OK — all {len(ALL)} skills valid")
     sys.exit(0)
 
 if __name__ == "__main__":

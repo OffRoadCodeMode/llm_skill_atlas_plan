@@ -6,3 +6,7 @@
 
 # Node (if using the create-atlas helper)
 node_modules/
+
+# Python
+__pycache__/
+*.pyc

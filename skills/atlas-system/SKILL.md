@@ -6,7 +6,7 @@ description: Create, evolve, split, retire, or advance Atlas systems and
   scope-checks at gates, and the pre-implementation standards/patterns
   warning. Use when a new buildable thing emerges or a system's phase
   changes.
-version: 2.0.0
+version: 2.1.0
 ---
 
 # atlas-system — System lifecycle

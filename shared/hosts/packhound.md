@@ -39,6 +39,10 @@ The runtime may write back, without G0, only:
 
 - the `Delivery:` line inside `FEAT-NNN` feature specs,
 - `sessions/*` (daily logs, CURRENT_STATE.md, conflict reports, feedback),
+- `overview/issue-log.md` — the runtime appends `Status: open` entries from
+  agent `## Issues` comments via `ledger/*`; the CEO triages with
+  `atlas-issues` and routes accepted fixes through the normal G0 plan
+  revisions,
 - the auditor's ledger / own records.
 
 Everything else — DRs, contracts, specs, MVP, DASHBOARD — goes through G0.

@@ -5,7 +5,7 @@ description: >
   project. Handles the blocks: tag, inline overview/open-questions.md sync,
   and stale-OQ triage against recent DRs. Use whenever an unresolved
   question appears or gets answered.
-version: 2.0.0
+version: 2.1.0
 ---
 
 # atlas-oq — Open questions

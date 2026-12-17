@@ -5,7 +5,7 @@ description: Software/system design work in an Atlas project — architecture,
   technical spikes, system-map maintenance, Design It Twice for high-bar
   DRs, and the standards/patterns readiness check. Use for anything in a
   system's design/ or features/ folder.
-version: 2.0.0
+version: 2.1.0
 ---
 
 # atlas-design — Architecture, contracts, specs, spikes
@@ -42,6 +42,8 @@ breaking-change rule: `../_atlas/domains/software/contracts.md`.
   Coding tasks live **only** in the downstream dev tracker — never mirror
   them into Atlas `TASKS.md` (`../_atlas/conventions.md` → Atlas vs.
   Dev-Tracker ownership).
+- Follow the accuracy rules: code is the truth; invariants name their
+  enforcing module (`../_atlas/conventions.md` → "Accuracy rules").
 
 ## Spikes
 

@@ -4,6 +4,26 @@ All notable changes to the Atlas framework itself. Format: reverse chronological
 Bump `shared/VERSION` (semver) for convention changes; each skill's `version:` field mirrors it;
 a major bump signals breaking convention changes.
 
+## 2.1.0 — 2026-12-17
+
+**Issue log + code-pointer verification.**
+
+- **`atlas-issues` (new model-invoked skill, 16th):** append-only
+  `project/overview/issue-log.md` records out-of-scope bugs, codebase gaps,
+  doc drift, flaky tests, and tech debt found during build or verification;
+  triage updates only `Status:` and routes accepted fixes through the normal
+  feature-spec/G0 flow. Template `shared/templates/overview/issue-log.md`;
+  PackHound runtime appends entries G0-exempt.
+- **`atlas-check.py --code-repo <owner/repo>=<path>` / `--code-root <dir>`:**
+  statically verifies that code pointers in active `INDEX.md`/`standards.md`/
+  contracts/`FEAT-*.md` files resolve against local code checkouts — missing
+  paths WARN (ERROR under `--strict`), missing `::symbol`s WARN. Shipped/
+  released specs and `_archive/` are skipped; unmapped repos INFO, never fail.
+- **"Code is the truth" accuracy rules** (`shared/conventions.md`): docs are
+  claims until verified against code; invariants name their enforcing
+  module/function; state diagrams use literal status values and name each
+  transition's writer; separate *today* from *intent*.
+
 ## 2.0.0 — 2026-12-15
 
 **Multi-skill restructure.** The single `SKILL.md` monolith is replaced by 15

@@ -4,7 +4,7 @@ description: Turns blocking open questions (OQ-NNN) that need another
   person's input into an async Markdown questionnaire. Use when the plan is
   blocked on a stakeholder, partner, client, or domain expert who is not in
   the room.
-version: 2.0.0
+version: 2.1.0
 triggers: [user]
 disable-model-invocation: true
 ---

@@ -4,7 +4,7 @@ description: Cold-start orientation and session closeout for an Atlas project.
   Reads DASHBOARD.md, CURRENT_STATE.md, mission.md, MVP.md; enforces the
   60-line CURRENT_STATE cap; writes daily logs and weekly compaction. Use at
   session start ("where were we?") or end ("wrap up").
-version: 2.0.0
+version: 2.1.0
 triggers: [user]
 disable-model-invocation: true
 ---
@@ -19,7 +19,8 @@ If none exists, suggest `/atlas-new` instead.
 1. Read, in order: `project/DASHBOARD.md` → `sessions/CURRENT_STATE.md` →
    `project/mission.md` → `project/MVP.md` (if present).
 2. Skim the latest daily log in `sessions/week-XX/` and open items flagged in
-   `overview/open-questions.md` and `overview/TASKS.md`.
+   `overview/open-questions.md`, `overview/TASKS.md`, and
+   `overview/issue-log.md` (surface the count of `open` entries if >0).
 3. Report a short orientation: mission line, per-system phase + gate state,
    active workstreams, top open questions/risks, and the suggested next
    action. In chat, every artifact mention carries type + owner + phase —

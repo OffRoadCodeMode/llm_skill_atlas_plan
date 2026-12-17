@@ -4,14 +4,14 @@ description: Router for the Atlas planning framework. Use when the user asks
   where to start, which Atlas skill fits a task, or wants an overview of the
   planning flow. Atlas turns a folder into a mission-anchored planning wiki
   (systems, phases, DRs, MVP, session continuity). Not for one-off drafts.
-version: 2.0.0
+version: 2.1.0
 triggers: [user]
 disable-model-invocation: true
 ---
 
 # Atlas — Router
 
-Atlas is a composable planning framework: **15 small skills** backed by one
+Atlas is a composable planning framework: **16 small skills** backed by one
 shared core (`../_atlas/` — conventions, hosts, domain packs, templates).
 This skill routes; it does not do the work itself.
 
@@ -38,9 +38,9 @@ atlas-new → atlas-challenge → atlas-mvp → atlas-system → atlas-design
 - **`atlas-sync`** — reconcile shipped reality back into the plan.
 
 Around the flow: `/atlas-resume` (session start/close),
-`atlas-decision` + `atlas-oq` + `atlas-research` + `atlas-workstream`
-(capture primitives), `/atlas-questionnaire` (async stakeholder input),
-`/atlas-audit` (read-only integrity check).
+`atlas-decision` + `atlas-oq` + `atlas-research` + `atlas-workstream` +
+`atlas-issues` (capture primitives), `/atlas-questionnaire` (async
+stakeholder input), `/atlas-audit` (read-only integrity check).
 
 ## On-ramps
 
@@ -52,7 +52,7 @@ Around the flow: `/atlas-resume` (session start/close),
 | Existing Atlas project | `/atlas-resume`; the project files drive the next step |
 | v1.x Atlas project | `/atlas-audit` — it detects `atlas: 1.x` and offers guided migration |
 | PackHound board run | Roles invoke skills directly (bundled, triggers stripped) — see `../_atlas/hosts/packhound.md` |
-| Just one verb (decide, research, question) | Standalone: `atlas-decision`, `atlas-research`, `atlas-oq`, `atlas-workstream` |
+| Just one verb (decide, research, question, issue) | Standalone: `atlas-decision`, `atlas-research`, `atlas-oq`, `atlas-workstream`, `atlas-issues` |
 
 ## Router rules
 

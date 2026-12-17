@@ -5,7 +5,7 @@ description: Capture, supersede, or review an Atlas Decision Record (DR).
   project-, system-, and workstream-level DRs, commitment levels
   (directional|committed), the 3-condition DR bar, and the post-capture
   inline checklist (DECISIONS row, OQ/RG closure, gate check).
-version: 2.0.0
+version: 2.1.0
 ---
 
 # atlas-decision — Capture decisions

@@ -7,7 +7,7 @@ description: >
   proposes met phase advances; flags DR/contract/OQ divergence for human
   approval; compacts CURRENT_STATE.md. Use after a sprint, release, or
   merge that implemented planned features.
-version: 2.0.0
+version: 2.1.0
 ---
 
 # atlas-sync — Reality → plan reconciliation
@@ -38,6 +38,10 @@ In PackHound this runs after sprint/promotion — see
    advance (`Call the Skill tool with "atlas-system"`); never auto-advance.
 5. **CURRENT_STATE.md** — compact to ≤60 lines, snapshot only.
 6. Roll-ups: `overview/*` mirrors stay in sync inline.
+
+Apply the accuracy rules while reconciling — code is the truth for current
+behaviour; separate *today* from *intent* (`../_atlas/conventions.md` →
+"Accuracy rules").
 
 ## Divergence — escalate, never silently rewrite
 

@@ -8,7 +8,7 @@ directory — never inside the skill install).
 
 ```
 my-project-plan/
-├── AGENTS.md                  # Root navigation pointer + house rules + `atlas: 2.0.0` stamp
+├── AGENTS.md                  # Root navigation pointer + house rules + `atlas: 2.1.0` stamp
 ├── project/
 │   ├── DASHBOARD.md           # Scoreboard: phase per system, workstreams, next milestones
 │   ├── mission.md             # Mission, vision, value prop, principles, constraints
@@ -61,6 +61,16 @@ are created on demand. `atlas-audit` verifies mirrors against sources.
   The spec's `Delivery:` line is the single mechanical write-back from the dev
   tracker.
 
+## Accuracy rules (code is the truth)
+
+1. Code is the truth for *current* behaviour; docs, DRs, and baselines are
+   claims until verified against code.
+2. Documented invariants name their enforcing module/function, not just an
+   aspiration.
+3. State diagrams use literal code/schema status values and name each
+   transition's writer.
+4. Separate *today* (current reality) from *intent* (planned changes).
+
 ## Decision Records
 
 - Canonical filename: **`DR-NNN-<slug>.md`** (legacy `DR-NNN.md` is tolerated
@@ -102,7 +112,7 @@ documented cross-system patterns (see `domains/software/phases.md`).
 ## AGENTS.md
 
 The **root** always gets one (navigation pointer + house rules + the
-`atlas: 2.0.0` stamp — `templates/agents-root.md`). A **system** gets one
+`atlas: 2.1.0` stamp — `templates/agents-root.md`). A **system** gets one
 only when its conventions genuinely differ from house rules. Keep it <30
 lines; subfolders inherit the nearest parent's.
 
@@ -141,7 +151,7 @@ none — the folder is its own index. Sub-parts get none.
 
 ## Version stamp
 
-Projects stamp `atlas: 2.0.0` (from `shared/VERSION`) into the root `AGENTS.md`
+Projects stamp `atlas: 2.1.0` (from `shared/VERSION`) into the root `AGENTS.md`
 and the `DASHBOARD.md` header at onboarding; `atlas-audit` notes when the
 installed Atlas has moved on.
 

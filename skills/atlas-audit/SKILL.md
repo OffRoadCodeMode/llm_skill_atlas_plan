@@ -7,7 +7,7 @@ description: >
   atlas: 1.x projects and offers guided migration. Never mutates project
   content. Use for periodic health checks, scheduled audits, or before
   relying on the plan.
-version: 2.0.0
+version: 2.1.0
 triggers: [user]
 disable-model-invocation: true
 ---
@@ -23,9 +23,12 @@ its own records: `sessions/conflicts/CONFLICT-NNN.md`, audit logs).
 Run the bundled validator:
 
 ```
-python3 ../_atlas/scripts/atlas-check.py <plan-root>
+python3 ../_atlas/scripts/atlas-check.py <plan-root> [--code-repo <owner/repo>=<path> | --code-root <dir>]
 # bundled installs: references/_atlas/scripts/atlas-check.py (rewritten automatically)
 ```
+
+When code repos are checked out locally, pass `--code-repo` (repeatable) or
+`--code-root` so it also verifies that code pointers in active specs resolve.
 
 It checks merge-conflict markers (HALT, exit 2), broken relative links,
 `CURRENT_STATE.md` >60 lines, `atlas:` stamp, INDEX/dashboard coverage,
@@ -40,6 +43,9 @@ Full checks: `../_atlas/audit.md` and the script's `--help`.
   propose closing via `Call the Skill tool with "atlas-oq"`.
 - **Un-promoted directional DRs** — `commitment: directional` DRs whose
   owning system now exists → propose promotion via `atlas-system`.
+- **Stale issue-log entries** — `open` rows in `overview/issue-log.md`
+  older than a sprint, or `planned (FEAT-NNN)` links pointing at missing
+  specs → propose triage via `Call the Skill tool with "atlas-issues"`.
 - **Standards/patterns readiness** — software systems at `design`+ without
   `project/standards/coding-standards.md` or `systems/<sys>/standards.md`,
   or edges with no contract/DR → warn.
@@ -62,7 +68,7 @@ If `AGENTS.md`/`DASHBOARD.md` stamps `atlas: 1.x` (or predates the stamp),
 offer guided migration: map `project/conception/research/` →
 `project/research/`, rename `DR-NNN.md` → `DR-NNN-<slug>.md` (optional),
 add `commitment:` to DRs, create `MVP.md`/`out-of-scope.md` on demand,
-split mirrored FEAT task rows out of `TASKS.md`, re-stamp `atlas: 2.0.0`.
+split mirrored FEAT task rows out of `TASKS.md`, re-stamp `atlas: 2.1.0`.
 Each step needs user confirmation.
 
 ## Reporting

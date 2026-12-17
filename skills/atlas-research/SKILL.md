@@ -4,7 +4,7 @@ description: Plan and execute goal-driven research (RG-NNN) in an Atlas
   project at project, workstream, or system level. Prefers primary sources,
   keeps cost-research discipline, delegates parallel source work via the
   host adapter. Use when a decision needs evidence the plan doesn't have.
-version: 2.0.0
+version: 2.1.0
 ---
 
 # atlas-research — Goal-driven research

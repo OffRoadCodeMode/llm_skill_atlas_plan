@@ -5,7 +5,7 @@ description: Opt-in Devil's Advocate red-team for a plan, MVP cut, DR, or
   rebuttal questions; routes surviving unknowns to atlas-oq, threats to
   risks.md, rejected ideas to out-of-scope.md. Use before locking an MVP,
   before expensive gates, or when the user says "challenge this".
-version: 2.0.0
+version: 2.1.0
 triggers: [user]
 disable-model-invocation: true
 ---

@@ -3,7 +3,7 @@ name: atlas-workstream
 description: Create, advance, or complete an Atlas workstream — a process
   to complete (research push, migration, compliance effort), never a
   proto-system or fog placeholder. Project-level or nested in a system.
-version: 2.0.0
+version: 2.1.0
 ---
 
 # atlas-workstream — Processes you complete

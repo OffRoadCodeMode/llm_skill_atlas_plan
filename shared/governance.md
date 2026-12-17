@@ -7,7 +7,7 @@ coherent as it evolves.
 
 ```
 atlas/
-├── skills/atlas*/           # The 15 skills (SKILL.md + agents/openai.yaml each)
+├── skills/atlas*/           # The 16 skills (SKILL.md + agents/openai.yaml each)
 ├── shared/                  # Shared core — NOT a skill (no SKILL.md)
 │   ├── VERSION              # Single source of truth for the Atlas version
 │   ├── conventions.md  interview.md  governance.md  changelog.md

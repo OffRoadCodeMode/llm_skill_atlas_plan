@@ -4,7 +4,7 @@ description: Bridge the Atlas plan to a dev tracker or team. Standalone mode
   writes a dated pointer-only handoff doc in project/handoffs/. Host-
   integrated mode (PackHound) runs the pre-G0 sprint readiness check on
   FEAT-NNN specs. Use when planning is ready to become build work.
-version: 2.0.0
+version: 2.1.0
 triggers: [user]
 disable-model-invocation: true
 ---
@@ -33,6 +33,9 @@ Runs before sprint cards are cut (see
 1. **Sized** — small enough for one card/run (not an epic in disguise).
 2. **Checkable ACs** — every acceptance criterion is testable as written.
 3. **Context pointers** — Decisions, Contracts, Code entry points present.
+   When code repos are checked out locally, verify the pointers resolve:
+   `python3 ../_atlas/scripts/atlas-check.py <plan-root>
+   --code-repo <owner/repo>=<path>` (or `--code-root <dir>`).
 4. **`repo:` set** and **`depends_on:`** names any cross-repo predecessor
    (`FEAT-A` API in repo 1 → `FEAT-B` consumer in repo 2 — see
    `../_atlas/domains/software/contracts.md` §3).

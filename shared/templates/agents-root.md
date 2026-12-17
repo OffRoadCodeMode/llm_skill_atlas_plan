@@ -1,6 +1,6 @@
 # AGENTS.md — <Project> plan repo
 
-> Governed by Atlas — atlas: 2.0.0
+> Governed by Atlas — atlas: 2.1.0
 
 Atlas project '<name>'. Phase: <phase>. Key focus: <one line>.
 Active systems: <list>. Active workstreams: <list>.

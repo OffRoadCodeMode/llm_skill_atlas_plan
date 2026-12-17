@@ -2,6 +2,7 @@
 """atlas-check.py — Tier-1 mechanical validator for an Atlas plan repo.
 
 Usage: python3 atlas-check.py [path] [--json] [--strict]
+       [--code-repo <repo>=<local-path> ...] [--code-root <dir>]
 Plan root auto-detected: <path>/project or <path>/plan/project.
 Exit codes: 0 clean, 1 errors, 2 merge-conflict halt.
 Stdlib only.
@@ -46,11 +47,150 @@ def find_plan_root(path):
             return os.path.dirname(cand), cand
     return path, None
 
+CODE_EXTS = (".py", ".ts", ".tsx", ".js", ".jsx", ".sh", ".go", ".rs",
+             ".yaml", ".yml", ".json", ".toml", ".sql", ".dockerfile")
+
+def split_pointer(tok):
+    """Split 'rel/path[::symbol|:symbol|:line]' -> (rel_path, symbol|None)."""
+    if "::" in tok:
+        p, _, sym = tok.partition("::")
+        sym = sym.strip()
+        return p.strip(), (sym if re.match(r"^[A-Za-z_][A-Za-z0-9_]*$", sym) else None)
+    m = re.match(r"^(.*):[0-9]+$", tok)  # :42 line ref — strip, no symbol
+    if m:
+        return m.group(1).strip(), None
+    m = re.match(r"^(.*):([A-Za-z_][A-Za-z0-9_]*)$", tok)
+    if m:
+        return m.group(1).strip(), m.group(2)
+    return tok.strip(), None
+
+def extract_code_pointers(text):
+    """Inline-backtick spans (outside fenced blocks) that look like
+    repo-relative code paths. Yields (rel_path, symbol|None)."""
+    text = re.sub(r"```.*?```", "", text, flags=re.S)
+    for m in re.finditer(r"`([^`\n]+)`", text):
+        path, sym = split_pointer(m.group(1))
+        if "/" not in path or "://" in path:
+            continue
+        if any(c.isspace() for c in path):  # inline command, not a path
+            continue
+        if path.startswith(("plan/", "project/")) or "..." in path:
+            continue
+        if "<" in path or "*" in path:
+            continue
+        if path.startswith(("/", "~", ".")) and not path.startswith((".github/", ".packhound/")):
+            continue
+        if not (path.endswith(CODE_EXTS) or os.path.basename(path) == "Dockerfile"):
+            continue
+        yield path, sym
+
+def symbol_in_file(fpath, sym):
+    try:
+        src = open(fpath, encoding="utf-8", errors="replace").read()
+    except OSError:
+        return True
+    esc = re.escape(sym)
+    if re.search(r"(?:def|class|function)\s+" + esc + r"\b|" + esc + r"\s*=", src):
+        return True
+    return re.search(r"\b" + esc + r"\b", src) is not None
+
+def resolve_repo(repo, code_repo_map, code_root):
+    """Map a system `repo:` value to a local checkout dir, or None."""
+    name = repo.rsplit("/", 1)[-1]
+    for key in (repo, name):
+        if key in code_repo_map and os.path.isdir(code_repo_map[key]):
+            return code_repo_map[key]
+    if code_root:
+        for cand in (os.path.join(code_root, repo), os.path.join(code_root, name)):
+            if os.path.isdir(cand):
+                return cand
+    return None
+
+def feat_shipped(path):
+    try:
+        t = open(path, encoding="utf-8").read()
+    except OSError:
+        return False
+    return re.search(r"^\s*Delivery:\s*(shipped|released)\b", t, re.I | re.M) is not None
+
+def check_code_pointers(project, code_repo_map, code_root, strict):
+    """Check #9: verify code pointers in active system docs against local
+    checkouts. Runs only when at least one code repo is mapped."""
+    systems_root = os.path.join(project, "systems")
+    if not os.path.isdir(systems_root):
+        return
+    for dp, _, fns in os.walk(systems_root):
+        if "_archive" in dp.split(os.sep) or "INDEX.md" not in fns:
+            continue
+        fm = fm_of(os.path.join(dp, "INDEX.md")) or {}
+        repo = fm.get("repo")
+        if not repo:
+            continue
+        repo_dir = resolve_repo(repo, code_repo_map, code_root)
+        if repo_dir is None:
+            report("INFO", f"system '{os.path.basename(dp)}' repo '{repo}' not checked out locally — code pointers unverified",
+                   os.path.join(dp, "INDEX.md"))
+            continue
+        files = [os.path.join(dp, "INDEX.md")]
+        if "standards.md" in fns:
+            files.append(os.path.join(dp, "standards.md"))
+        cdir = os.path.join(dp, "design", "contracts")
+        if os.path.isdir(cdir):
+            files += [os.path.join(cdir, fn) for fn in sorted(os.listdir(cdir)) if fn.endswith(".md")]
+        fdir = os.path.join(dp, "features")
+        if os.path.isdir(fdir):
+            for fn in sorted(os.listdir(fdir)):
+                if not (fn.startswith("FEAT-") and fn.endswith(".md")):
+                    continue
+                fp = os.path.join(fdir, fn)
+                if not feat_shipped(fp):
+                    files.append(fp)
+        for f in files:
+            try:
+                text = open(f, encoding="utf-8").read()
+            except OSError:
+                continue
+            seen, checked = set(), {}
+            for path, sym in extract_code_pointers(text):
+                if (path, sym) in seen:
+                    continue
+                seen.add((path, sym))
+                if path not in checked:
+                    checked[path] = os.path.exists(os.path.join(repo_dir, path))
+                    if not checked[path]:
+                        report("ERROR" if strict else "WARN",
+                               f"missing code pointer '{path}' in {repo}", f)
+                if checked[path] and sym and not symbol_in_file(os.path.join(repo_dir, path), sym):
+                    report("WARN", f"symbol '{sym}' not found in '{path}' ({repo})", f)
+
 def main():
-    args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    flags = {a for a in sys.argv[1:] if a.startswith("--")}
+    args, flags, code_repo_specs, code_root = [], set(), [], None
+    argv = sys.argv[1:]
+    i = 0
+    while i < len(argv):
+        a = argv[i]
+        if a == "--code-repo" and i + 1 < len(argv):
+            code_repo_specs.append(argv[i + 1]); i += 2; continue
+        if a.startswith("--code-repo="):
+            code_repo_specs.append(a.split("=", 1)[1]); i += 1; continue
+        if a == "--code-root" and i + 1 < len(argv):
+            code_root = argv[i + 1]; i += 2; continue
+        if a.startswith("--code-root="):
+            code_root = a.split("=", 1)[1]; i += 1; continue
+        if a.startswith("--"):
+            flags.add(a)
+        else:
+            args.append(a)
+        i += 1
     strict = "--strict" in flags
     as_json = "--json" in flags
+    code_repo_map = {}
+    for spec in code_repo_specs:
+        repo, sep, path = spec.partition("=")
+        if sep and repo:
+            code_repo_map[repo] = os.path.abspath(path)
+    if code_root:
+        code_root = os.path.abspath(code_root)
     global JSON_MODE
     JSON_MODE = as_json
     root = os.path.abspath(args[0] if args else ".")
@@ -211,6 +351,10 @@ def main():
                 sys_std = os.path.isfile(os.path.join(dp, "standards.md"))
                 if software and not (has_proj_std or sys_std):
                     report("WARN", f"system '{os.path.basename(dp)}' in phase '{fm.get('phase')}' without coding standards (project/standards/coding-standards.md or <sys>/standards.md)", os.path.join(dp, "INDEX.md"))
+
+    # ---- 9. code-pointer verification (only when repos mapped)
+    if code_repo_map or code_root:
+        check_code_pointers(project, code_repo_map, code_root, strict)
 
     errors = [f for f in FINDINGS if f["level"] in ("ERROR", "HALT")]
     warns = [f for f in FINDINGS if f["level"] == "WARN"]

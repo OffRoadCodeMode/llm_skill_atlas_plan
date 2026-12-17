@@ -5,7 +5,7 @@ description: Shape or re-baseline the project's MVP and release slices.
   (MVP|MVP-light|Later|Out), Sharp Frontier vs Fog of War, Estimate
   Headroom, out-of-scope links, and candidate system promotion. Use when
   scoping a release, cutting features, or re-planning after drift.
-version: 2.0.0
+version: 2.1.0
 triggers: [user]
 disable-model-invocation: true
 ---
