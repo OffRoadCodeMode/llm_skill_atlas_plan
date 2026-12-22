@@ -45,3 +45,13 @@ concepts register. Concepts ruled out of the MVP live there, not in prose here.
 
 ## Candidate systems
 [System folders this slice promotes into existence, with target phase.]
+
+## Release ↔ design baseline map
+[Project-defined release IDs (MVP, V1, …) are distinct design baselines
+unless mapped here. Slices above are scope markers, not design approval —
+link each agreed `design/<version>/` baseline to its release as approvals
+happen (`../_atlas/design-baselines.md`).]
+
+| Release | Design baseline | Status |
+|---------|-----------------|--------|
+| MVP | [systems/<sys>/design/MVP/](systems/<sys>/design/MVP/INDEX.md) or — | not yet agreed |

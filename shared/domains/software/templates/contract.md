@@ -12,7 +12,10 @@ mission_link: <how this integration serves mission.md>
 
 # Contract — <name>
 
-> Lives in `<producer>/design/contracts/<name>.md`. Linked from both
+> Lives in `<producer>/design/concept/contracts/<name>.md` while being
+> worked; on approval the accepted pieces publish into
+> `<producer>/design/<version>/contracts/` with a baseline — this source
+> stays in `concept/contracts/` (`../_atlas/design-baselines.md`). Linked from both
 > producer and consumer `INDEX.md` and the `system-map.md` edge.
 > Formal spec (OpenAPI / Protobuf / JSON Schema) may replace or accompany
 > this doc — link it under "Spec".

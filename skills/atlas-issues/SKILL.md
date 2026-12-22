@@ -7,10 +7,12 @@ description: >
   entries live in project/overview/issue-log.md; triage updates only the
   Status field. Use whenever a problem is discovered that is real but
   outside the current task's scope.
-version: 2.1.0
+version: 3.0.0
 ---
 
 # atlas-issues — Out-of-scope issue log
+
+**Existing plan:** First compare both plan stamps (`AGENTS.md`, `project/DASHBOARD.md`) with `../_atlas/VERSION`. On any mismatch or uncertainty, pause writes and follow `../_atlas/changelog.md` → Upgrade protocol.
 
 Artifact: `project/overview/issue-log.md` (template
 `../_atlas/templates/overview/issue-log.md`) — an append-only table of

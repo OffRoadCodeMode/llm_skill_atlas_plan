@@ -1,7 +1,7 @@
 # Tasks — <system>
 
-> Software pack variant. Markdown-native so any future sync tool (e.g. Linear via
-> the `sync-tasks` agent) can parse it. `estimate` is optional and never blocks a
+> Software pack variant. Markdown-native so any future sync tool (e.g. Linear)
+> can parse it. `estimate` is optional and never blocks a
 > task from being actionable — use `—` when unknown.
 
 Group tasks under the phase they serve; when the current phase's tasks are all

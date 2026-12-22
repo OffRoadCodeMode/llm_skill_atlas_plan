@@ -3,10 +3,12 @@ name: atlas-workstream
 description: Create, advance, or complete an Atlas workstream — a process
   to complete (research push, migration, compliance effort), never a
   proto-system or fog placeholder. Project-level or nested in a system.
-version: 2.1.0
+version: 3.0.0
 ---
 
 # atlas-workstream — Processes you complete
+
+**Existing plan:** First compare both plan stamps (`AGENTS.md`, `project/DASHBOARD.md`) with `../_atlas/VERSION`. On any mismatch or uncertainty, pause writes and follow `../_atlas/changelog.md` → Upgrade protocol.
 
 Full spec: `../_atlas/workstreams.md`. Template:
 `../_atlas/templates/workstream/INDEX.md`.

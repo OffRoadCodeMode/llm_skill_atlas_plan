@@ -4,15 +4,32 @@ description: Cold-start orientation and session closeout for an Atlas project.
   Reads DASHBOARD.md, CURRENT_STATE.md, mission.md, MVP.md; enforces the
   60-line CURRENT_STATE cap; writes daily logs and weekly compaction. Use at
   session start ("where were we?") or end ("wrap up").
-version: 2.1.0
+version: 3.0.0
 triggers: [user]
 disable-model-invocation: true
 ---
 
 # atlas-resume — Session start & closeout
 
+**Existing plan:** First compare both plan stamps (`AGENTS.md`, `project/DASHBOARD.md`) with `../_atlas/VERSION`. On any mismatch or uncertainty, pause writes and follow `../_atlas/changelog.md` → Upgrade protocol.
+
 Hard dependency: an existing Atlas project (`project/` or `plan/project/`).
 If none exists, suggest `/atlas-new` instead.
+
+## Version check & upgrade (runs before anything else)
+
+Before orientation *and* before closeout writes, compare the `atlas:` stamps
+in `AGENTS.md` and `project/DASHBOARD.md` against `../_atlas/VERSION`:
+
+- **Both match** → continue below.
+- **Missing or conflicting stamps** → resolve the source version with the user
+  first, per the Upgrade protocol; never repair silently.
+- **Both stamps well-formed but older than installed** → conduct the upgrade
+  per `../_atlas/changelog.md` → Upgrade protocol: inventory, show the
+  proposed source→target map, ask **once** and get an explicit yes *before
+  any edit*, validate, restamp last. On no/silence, report the mismatch and
+  stop — no writes to a stale-stamped plan.
+- **Newer stamp than installed** → stop and report; never downgrade.
 
 ## Session start (resume)
 
@@ -24,11 +41,13 @@ If none exists, suggest `/atlas-new` instead.
 3. Report a short orientation: mission line, per-system phase + gate state,
    active workstreams, top open questions/risks, and the suggested next
    action. In chat, every artifact mention carries type + owner + phase —
-   never a bare ID (`../_atlas/conventions.md`).
+   never a bare ID (`../_atlas/conventions.md`). For each system you touch,
+   name its **selected design baseline** (`<sys>/design/INDEX.md` →
+   `selected:`) or state *no agreed design yet* — concept and discussion
+   material is labelled context, never approval
+   (`../_atlas/design-baselines.md`).
 4. **Proactive gate check:** if evidence suggests a system's gate is met,
-   say so now (`Call the Skill tool with "atlas-system"` to advance). Also
-   check `DASHBOARD.md`/`AGENTS.md` stamp: if `atlas: 1.x`, suggest
-   `/atlas-audit` for guided migration.
+   say so now (`Call the Skill tool with "atlas-system"` to advance).
 
 Full continuity spec: `../_atlas/session-continuity.md`.
 
@@ -44,7 +63,12 @@ Full continuity spec: `../_atlas/session-continuity.md`.
    a summary line per day and roll open items forward.
 4. **Roll-ups** — verify `overview/*` and `DASHBOARD.md` mirror this
    session's changes (they should already — inline rule; fix now if not).
-5. End with a gate check for every system touched this session.
+5. **Reconcile the log against owning artifacts** — the session log is the
+   safety net: check that every significant turn logged this session landed
+   in its owning artifact (DR, design doc, spec, research doc), and surface
+   any reasoning still stranded in chat before handing off
+   (`../_atlas/conventions.md` → "Write for the next reader").
+6. End with a gate check for every system touched this session.
 
 ## Rules
 

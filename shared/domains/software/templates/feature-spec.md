@@ -4,8 +4,9 @@ created: YYYY-MM-DD
 updated: YYYY-MM-DD
 type: design
 status: fresh
-release: MVP | MVP-light | Later
+release: <release ID or slice>  # e.g. MVP, V1, MVP-light, Later
 repo: <owner>/<repo>            # code repo that will implement this feature
+baseline: ../design/<version>/INDEX.md   # relative from this file — the agreed baseline this spec implements
 depends_on: [FEAT-NNN]          # optional: feature specs that must land first
 mission_link: <how this feature serves mission.md>
 ---
@@ -20,6 +21,10 @@ Delivery: planned
 <!-- The `Delivery:` line above is the single mechanical write-back the
 dev tracker / atlas-sync updates (planned | in-progress | in-review |
 shipped:<release> | blocked). Humans/agents do not hand-maintain it. -->
+
+<!-- A spec is handoff-ready only with an explicit `baseline:` link to the
+approved design/<version>/INDEX.md it implements — readiness is never
+inferred from the design index's `selected:` (atlas-handoff check 8). -->
 
 ## Summary
 [One paragraph: what the feature is and the user value.]

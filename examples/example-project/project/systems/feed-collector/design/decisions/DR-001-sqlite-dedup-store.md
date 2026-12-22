@@ -3,7 +3,7 @@ title: DR-001 — SQLite for the dedup store
 created: 2026-10-23
 updated: 2026-10-23
 type: decision
-status: fresh
+status: accepted
 confidence: high
 commitment: committed
 supersedes:
@@ -11,9 +11,6 @@ mission_link: Boring technology, local-first data — the store must run for yea
 ---
 
 # DR-001 — SQLite for the dedup store
-
-## Status
-Accepted
 
 ## Context
 Feed entries must be deduplicated across runs so the digest only contains new

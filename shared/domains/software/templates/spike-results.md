@@ -13,6 +13,9 @@ mission_link: <how this spike serves mission.md>
 
 Written when the spike concludes. Immutable once concluded — if findings are
 later invalidated, capture that in a DR rather than editing this file.
+Write for the next reader: this doc stands alone — what was tried, measured,
+and learned — while raw evidence (logs, data) stays with the code
+(`../_atlas/conventions.md` → "Write for the next reader").
 
 ## Verdict
 [One line: hypothesis supported / refuted / inconclusive, against the spec's

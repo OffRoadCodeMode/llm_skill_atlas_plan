@@ -3,22 +3,21 @@ title: DR-NNN — <decision title>
 created: YYYY-MM-DD
 updated: YYYY-MM-DD
 type: decision
-status: fresh
+status: proposed                  # proposed | accepted | superseded — the only state field
 confidence: high | medium | low
 commitment: directional | committed
-supersedes:            # optional: <owner>/DR-NNN this DR replaces
+supersedes:                       # optional: <owner>/DR-NNN this DR replaces
 mission_link: <how this serves mission.md>
 ---
 
 # DR-NNN — <decision title>
 
-<!-- Canonical filename: DR-NNN-<slug>.md (legacy DR-NNN.md tolerated).
+<!-- Canonical filename: DR-NNN-<slug>.md (slug required).
 Homes: project/decisions/ | <sys>/design/decisions/ | <ws>/decisions/.
+status: the DR lifecycle — only `accepted` closes what the DR settles;
+        superseded DRs stay in place as history, never archived.
 commitment: directional = pre-system leaning, promote later;
-            committed  = settled decision. -->
-
-## Status
-Proposed | Accepted | Superseded by [DR-YYY](DR-YYY-slug.md)
+            committed  = settled decision. Independent of status. -->
 
 ## Context
 [The forces at play — requirements, constraints, the problem being solved.]

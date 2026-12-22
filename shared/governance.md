@@ -3,7 +3,7 @@
 Atlas is a **standard**, not a per-project scratchpad. These rules keep it
 coherent as it evolves.
 
-## Layout (Atlas 2.0)
+## Layout (Atlas 3.0)
 
 ```
 atlas/
@@ -42,9 +42,18 @@ atlas/
 ## Versioning
 
 The version (semver) lives in `shared/VERSION`; every `skills/*/SKILL.md`
-`version:` field mirrors it. Projects stamp the version they were onboarded
-under (`atlas: 2.0.0` in root `AGENTS.md` and `DASHBOARD.md`), so `atlas-audit`
-can note drift and offer guided migration (e.g. from `atlas: 1.x`).
+`version:` field mirrors it. Projects stamp `atlas: X.Y.Z` in root `AGENTS.md`
+and `DASHBOARD.md` — the stamp records the last version **successfully
+applied** to the plan (set at onboarding or at the end of a completed upgrade,
+not merely installed), so `atlas-resume` can offer the right migration and
+`atlas-audit` can note drift.
+
+**Every release carries an upgrade delta.** Each `changelog.md` release
+section includes either an actionable migration checklist for plans coming
+from the previous release(s) or an explicit "no structural change" note —
+plus the checks to run (`atlas-check.py --strict`). The Upgrade protocol in
+`changelog.md` is the bundled per-release agent runbook; active skills never
+carry backwards-compatibility logic for old layouts.
 
 ## Maintaining Atlas
 

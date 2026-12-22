@@ -2,6 +2,12 @@
 
 > Index of every Decision Record in the project, maintained inline. The DR
 > files are the source of truth; `audit` verifies this index against them.
+> Owner is `project` or the slash-joined nesting path without
+> `systems/`/`workstreams/` markers.
+
+## Proposed
+
+_None yet._
 
 ## Active decisions
 
@@ -15,5 +21,8 @@ _None yet._
 
 ## Conventions
 
-- Active = `status: fresh` in the DR frontmatter.
-- Before writing a new DR, scan the Active table for a same-topic decision.
+- Rows live in the table matching the DR's `status:` (proposed → Proposed,
+  accepted → Active decisions, superseded → Superseded); links are exact
+  relative paths from this file.
+- Before writing a new DR, scan the Active table for a same-topic decision —
+  a proposed DR does not displace an accepted one until it is itself accepted.

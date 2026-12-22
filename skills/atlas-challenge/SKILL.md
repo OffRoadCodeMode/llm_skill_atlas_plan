@@ -5,12 +5,14 @@ description: Opt-in Devil's Advocate red-team for a plan, MVP cut, DR, or
   rebuttal questions; routes surviving unknowns to atlas-oq, threats to
   risks.md, rejected ideas to out-of-scope.md. Use before locking an MVP,
   before expensive gates, or when the user says "challenge this".
-version: 2.1.0
+version: 3.0.0
 triggers: [user]
 disable-model-invocation: true
 ---
 
 # atlas-challenge — Devil's Advocate (opt-in)
+
+**Existing plan:** First compare both plan stamps (`AGENTS.md`, `project/DASHBOARD.md`) with `../_atlas/VERSION`. On any mismatch or uncertainty, pause writes and follow `../_atlas/changelog.md` → Upgrade protocol.
 
 Soft dependency: something to challenge (mission, MVP.md, DR, gate proposal).
 Offered after `/atlas-new`, before MVP lock, or before expensive gates

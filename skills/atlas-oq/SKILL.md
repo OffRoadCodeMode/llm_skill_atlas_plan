@@ -5,10 +5,12 @@ description: >
   project. Handles the blocks: tag, inline overview/open-questions.md sync,
   and stale-OQ triage against recent DRs. Use whenever an unresolved
   question appears or gets answered.
-version: 2.1.0
+version: 3.0.0
 ---
 
 # atlas-oq — Open questions
+
+**Existing plan:** First compare both plan stamps (`AGENTS.md`, `project/DASHBOARD.md`) with `../_atlas/VERSION`. On any mismatch or uncertainty, pause writes and follow `../_atlas/changelog.md` → Upgrade protocol.
 
 Register: owner's `open-questions.md` (system/workstream) or
 `project/overview/open-questions.md` for cross-cutting + index. Template:

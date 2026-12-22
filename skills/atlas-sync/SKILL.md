@@ -7,10 +7,12 @@ description: >
   proposes met phase advances; flags DR/contract/OQ divergence for human
   approval; compacts CURRENT_STATE.md. Use after a sprint, release, or
   merge that implemented planned features.
-version: 2.1.0
+version: 3.0.0
 ---
 
 # atlas-sync — Reality → plan reconciliation
+
+**Existing plan:** First compare both plan stamps (`AGENTS.md`, `project/DASHBOARD.md`) with `../_atlas/VERSION`. On any mismatch or uncertainty, pause writes and follow `../_atlas/changelog.md` → Upgrade protocol.
 
 Hard dependency: a dev tracker / code reality to reconcile against
 (`Delivery:` lines in `FEAT-NNN` specs, release summaries, git history).
@@ -50,6 +52,10 @@ behaviour; separate *today* from *intent* (`../_atlas/conventions.md` →
   for human approval (in PackHound: via the G0 process). The fix is a new
   DR or `supersedes:` via `Call the Skill tool with "atlas-decision"` —
   atlas-sync never edits DR content itself.
+- **Shipping is not design approval.** Delivered code never retroactively
+  approves a `design/<version>/` baseline (`../_atlas/design-baselines.md`);
+  report divergence between the agreed baseline and what shipped as a gap
+  for the design owner.
 - OQs resolved by shipped reality → `Call the Skill tool with "atlas-oq"`.
 - Contracts that diverged → follow the breaking-change rule in
   `../_atlas/domains/software/contracts.md` §4.

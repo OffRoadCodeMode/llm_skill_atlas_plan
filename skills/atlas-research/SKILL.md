@@ -4,10 +4,12 @@ description: Plan and execute goal-driven research (RG-NNN) in an Atlas
   project at project, workstream, or system level. Prefers primary sources,
   keeps cost-research discipline, delegates parallel source work via the
   host adapter. Use when a decision needs evidence the plan doesn't have.
-version: 2.1.0
+version: 3.0.0
 ---
 
 # atlas-research — Goal-driven research
+
+**Existing plan:** First compare both plan stamps (`AGENTS.md`, `project/DASHBOARD.md`) with `../_atlas/VERSION`. On any mismatch or uncertainty, pause writes and follow `../_atlas/changelog.md` → Upgrade protocol.
 
 Full spec: `../_atlas/research.md`. Template:
 `../_atlas/domains/<domain>/templates/research-doc.md` (software or general).
@@ -26,6 +28,9 @@ triggers the gate-advance question.
   to migrate into a system as it emerges (empty here later = healthy).
 - `<ws>/research/` — research belonging to a process.
 - `<sys>/research/` — research for that system's design/tech choices.
+  Findings that feed design exploration belong to `design/concept/` as
+  context — research is evidence, never design approval
+  (`../_atlas/design-baselines.md`).
 
 ## Method
 
@@ -38,7 +43,10 @@ triggers the gate-advance question.
    your host file (`../_atlas/hosts/<host>.md` → Delegation); keep the main
    context clean.
 5. Write the research doc with frontmatter (`type: research`, `confidence`,
-   `sources`, `mission_link`), ≥2 links out, and a Sources section.
+   `sources`, `mission_link`), ≥2 links out, and a Sources section. Write for
+   the next reader: someone outside this conversation should be able to
+   reconstruct what was learned and what stays undecided
+   (`../_atlas/conventions.md` → "Write for the next reader").
 
 ## Finish
 

@@ -37,7 +37,7 @@ Research is a folder that can live in three places:
   `van-research` workstream). See `../_atlas/workstreams.md`.
 - **System-specific research** (`project/systems/<name>/research/`): deep dives
   into one system's options, constraints, architecture, or technology choices.
-- **Pre-system / whole-project research** (`project/conception/research/`): early
+- **Pre-system / whole-project research** (`project/research/`): early
   exploration, technology surveys, domain background, market analysis that
   exists before — or outside of — any system or workstream. Expect docs to
   migrate into an owner's `research/` as the project takes shape.
@@ -45,8 +45,10 @@ Research is a folder that can live in three places:
 **Precedence:** if a system exists whose research goal the research answers,
 it goes in that **system's** `research/` — even if a workstream is running
 alongside (a nested workstream's `research/` is the only other fit). Workstream
-research is for processes that don't feed one system; `conception/` is for
-research before any system or workstream exists.
+research is for processes that don't feed one system; `project/research/` is for
+research before any system or workstream exists. Research that feeds design
+exploration is evidence for `design/concept/` material — it supports a
+baseline, it is never approval itself (`../_atlas/design-baselines.md`).
 
 If unsure, ask: "which decision does this research help us make, and who owns
 that decision?" — the owner of the goal is the home.
@@ -107,6 +109,9 @@ that decision?" — the owner of the goal is the home.
 
 ### Structuring a research doc for scannability
 
+- **Write for the next reader** — someone outside the conversation should be
+  able to reconstruct what was done, what was learned, and what is still
+  undecided (`../_atlas/conventions.md` → "Write for the next reader").
 - Lead with a one-paragraph summary + recommendation (if any).
 - Use comparison tables for multi-option research.
 - Put known issues / failure modes in a dedicated section — these are often the

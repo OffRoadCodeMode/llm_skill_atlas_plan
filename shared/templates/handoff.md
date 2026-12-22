@@ -18,9 +18,10 @@ status: fresh
 - Mission: [mission.md](../mission.md)
 - MVP slice: [MVP.md](../MVP.md)
 - Systems: [<sys>/INDEX.md](../systems/<sys>/INDEX.md) (phase: <phase>)
+- Agreed design baseline: [<sys>/design/<version>/](../systems/<sys>/design/<version>/INDEX.md) — or "no agreed design yet"
 - Feature specs: [FEAT-NNN](../systems/<sys>/features/FEAT-NNN-<slug>.md) — `Delivery:` line is authoritative for status
 - Active DRs: [DECISIONS.md](../overview/DECISIONS.md)
-- Contracts: [<sys>/design/contracts/<name>.md](../systems/<sys>/design/contracts/<name>.md)
+- Contracts: [<sys>/design/<version>/contracts/<name>.md](../systems/<sys>/design/<version>/contracts/<name>.md) (or `design/concept/contracts/` for drafts)
 - Standards: [coding-standards.md](../standards/coding-standards.md)
 - Glossary: [glossary.md](../overview/glossary.md)
 - Blocking OQs: [open-questions.md](../overview/open-questions.md)

@@ -24,7 +24,7 @@ clear **boundaries** and **purpose**. Signals:
 - It could plausibly be owned or advanced independently of other areas.
 - Referring to it needs a name.
 
-The `orchestrator` **recommends**; the user **confirms**. Don't pre-create empty
+The agent **recommends**; the user **confirms**. Don't pre-create empty
 systems "just in case".
 
 ## Scaffolding a system
@@ -34,7 +34,9 @@ subfolders relevant to that system type** (per the active domain pack's
 `../_atlas/domains/<domain>/system-types.md`). Always include `INDEX.md`.
 Add `AGENTS.md` **only if the system has conventions that differ from house
 rules** (see `../_atlas/conventions.md` → "AGENTS.md"). Add `research/`,
-`design/` (with `decisions/`, `diagrams/`), `open-questions.md`, `TASKS.md`,
+`design/` (with `decisions/`, `concept/`, and `INDEX.md` when the first
+design artifact lands — see `../_atlas/design-baselines.md`),
+`open-questions.md`, `TASKS.md`,
 `risks.md`, `costs.md` as needed.
 
 > **Domain overrides.** A domain pack may override the generic template. The
@@ -79,7 +81,7 @@ systems link to only when an edge needs it.
 
 - **Advance a phase** — only when the current phase's exit criteria are met by
   named artifacts (see `../_atlas/domains/<domain>/phases.md`); `audit` verifies
-  the gate, `scope-check` confirms mission alignment. **Propose** the advance as
+  the gate; check the advance still aligns with `mission.md`. **Propose** the advance as
   soon as the gate looks met — don't wait to be asked (see
   `../_atlas/domains/<domain>/phases.md` → "Propose advancing"). Record the
   transition in the system `INDEX.md` frontmatter (`phase:`), mirror it (and
@@ -93,8 +95,9 @@ systems link to only when an edge needs it.
   subfolder, linked (min 2 links) and (if claim-bearing) with frontmatter.
   System-specific research — anything answering one of the system's research
   goals — goes in `<system>/research/`; general or cross-cutting research goes
-  in `project/conception/research/` or a project-level workstream's
-  `research/` folder. When a new open question
+  in `project/research/` or a project-level workstream's
+  `research/` folder. Exploratory design material goes in
+  `<system>/design/concept/` (`../_atlas/design-baselines.md`). When a new open question
   is raised, log it in the system's `open-questions.md`; if it is blocking or
   significant, also add a link line to `project/overview/open-questions.md` (the
   cross-system index) **in the same action**. See `../_atlas/conventions.md` →
@@ -221,7 +224,8 @@ too large to scan, that's the signal to **split**. Two options:
   "Hierarchical systems" above).
 
 In both cases: move artifacts, fix relative links, note the split in both
-changelogs, and let `audit` reconcile indexes.
+systems' `INDEX.md` Origin sections and the session log, and let `audit`
+reconcile indexes.
 
 ## Retiring a system
 

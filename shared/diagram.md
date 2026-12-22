@@ -62,8 +62,12 @@ priority order:
   user if they want one. Keep it short: "This layout would be clearer as a
   diagram — want me to sketch it in Excalidraw?"
 - Create the diagram using the selected tool's format.
-- Save it under the relevant system's `design/diagrams/` folder, or
-  `project/overview/diagrams/` for cross-system diagrams.
+- Save exploratory diagrams under the relevant system's
+  `design/concept/diagrams/` folder (they are concept material — approval
+  publishes the accepted pieces into `design/<version>/diagrams/` while the
+  sources stay in `concept/`; see
+  `../_atlas/design-baselines.md`), or `project/overview/diagrams/` for
+  cross-system diagrams.
 - Link the diagram from the relevant artifact (DR, design doc, system INDEX.md).
 - If the user says no, don't insist. Note it and move on.
 - One diagram per file, with a short caption and links back to the artifact it
@@ -76,7 +80,7 @@ priority order:
    doors, dimensions, annotations
 3. Build the elements array step by step (background -> shapes -> text labels
    -> arrows -> annotations)
-4. Save as `<system>/design/diagrams/<name>.excalidraw`
+4. Save as `<system>/design/concept/diagrams/<name>.excalidraw`
 5. Optionally upload for a shareable link via the upload script
 6. Link from the relevant artifacts
 

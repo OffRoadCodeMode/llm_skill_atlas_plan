@@ -4,12 +4,14 @@ description: Router for the Atlas planning framework. Use when the user asks
   where to start, which Atlas skill fits a task, or wants an overview of the
   planning flow. Atlas turns a folder into a mission-anchored planning wiki
   (systems, phases, DRs, MVP, session continuity). Not for one-off drafts.
-version: 2.1.0
+version: 3.0.0
 triggers: [user]
 disable-model-invocation: true
 ---
 
 # Atlas — Router
+
+**Existing plan:** First compare both plan stamps (`AGENTS.md`, `project/DASHBOARD.md`) with `../_atlas/VERSION`. On any mismatch or uncertainty, pause writes and follow `../_atlas/changelog.md` → Upgrade protocol.
 
 Atlas is a composable planning framework: **16 small skills** backed by one
 shared core (`../_atlas/` — conventions, hosts, domain packs, templates).
@@ -49,8 +51,8 @@ stakeholder input), `/atlas-audit` (read-only integrity check).
 | Brand-new idea | `/atlas-new` → `/atlas-challenge` → `/atlas-mvp` |
 | Brownfield / code exists | `/atlas-new` (brownfield branch → `baseline.md` first) |
 | Foggy idea, can't name systems | `/atlas-new` then `/atlas-mvp` — park unknowns in Fog of War (`Not yet specified`) |
-| Existing Atlas project | `/atlas-resume`; the project files drive the next step |
-| v1.x Atlas project | `/atlas-audit` — it detects `atlas: 1.x` and offers guided migration |
+| Existing Atlas project | `/atlas-resume`; it checks the plan stamps first, then the project files drive the next step |
+| Plan stamps ≠ installed `VERSION` | `/atlas-resume` shows the proposed source→target map and asks once via `../_atlas/changelog.md` → Upgrade protocol — before any other work; no upgrade offer on newer/missing/ambiguous stamps (resolve the source first, stop on newer) |
 | PackHound board run | Roles invoke skills directly (bundled, triggers stripped) — see `../_atlas/hosts/packhound.md` |
 | Just one verb (decide, research, question, issue) | Standalone: `atlas-decision`, `atlas-research`, `atlas-oq`, `atlas-workstream`, `atlas-issues` |
 
@@ -58,6 +60,13 @@ stakeholder input), `/atlas-audit` (read-only integrity check).
 
 - **Read a skill's `SKILL.md` before summarizing it or recommending skipping
   it** — never describe a skill from its name alone.
+- **Version mismatch routes to `/atlas-resume`, not to work — and asks
+  once.** When both `atlas:` stamps are well-formed but older than
+  `../_atlas/VERSION`, `/atlas-resume` shows the proposed source→target map
+  and asks once per `../_atlas/changelog.md` → Upgrade protocol; the router
+  does not ask separately. On decline or silence the plan stays untouched.
+  Newer, missing, or ambiguous stamps get no upgrade offer — resolve the
+  source with the user first; never downgrade a newer stamp.
 - To hand control to a model-invoked skill, write: `Call the Skill tool with
   "<skill>"`. For user-invoked skills, *suggest the user run `/<skill>`*
   (autonomous hosts like PackHound invoke directly).

@@ -47,6 +47,12 @@ The runtime may write back, without G0, only:
 
 Everything else — DRs, contracts, specs, MVP, DASHBOARD — goes through G0.
 
+**Plan version upgrades are plan changes.** A stamp mismatch triggers the
+Upgrade protocol (`references/_atlas/changelog.md`): inventory, propose the
+source→target map, and wait for explicit approval — on PackHound that
+approval is a G0 plan PR approved by JD. No migration writes (logs, stamps,
+file moves) happen before consent; audit reports mismatches only.
+
 ## Skill behaviour in autonomous mode
 
 - **`atlas-handoff`** runs in **host-integrated mode**: the pre-G0 sprint

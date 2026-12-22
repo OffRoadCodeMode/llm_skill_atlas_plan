@@ -19,8 +19,7 @@ grouped by severity, each with the specific file path and a suggested action.
   system/workstream INDEX Contents sections are reported on, never rewritten.
   When a roll-up has drifted, the correct fix is made through the inline flow —
   update the roll-up from its source (or, for a badly drifted file, offer to
-  have `orchestrator` regenerate it — **with explicit user approval** — as a
-  repair).
+  regenerate it — **with explicit user approval** — as a repair).
 - **Does not auto-fix anything.** No link repointing, no `updated:` date
   corrections, no missing-row insertions. These are reported as findings with a
   suggested action; the session agent applies them as an inline maintenance
@@ -28,6 +27,11 @@ grouped by severity, each with the specific file path and a suggested action.
 - **Exception:** decision-conflict reports (check 16) — audit writes and
   maintains its own `sessions/conflicts/CONFLICT-*.md` report files, including
   auto-closing stale ones. Those are audit's own records, not project content.
+- **Stamp mismatch = no writes at all.** When the plan's `atlas:` stamps
+  disagree with the installed `../_atlas/VERSION` (or are missing/conflicting),
+  the mismatch is a finding and `/atlas-resume` is the suggested action —
+  audit writes **nothing** on a mismatch, including its own conflict reports
+  and state file. Never migrate, restamp, or "repair" stamps.
 
 ## Pre-flight (halt condition — runs FIRST, before any check)
 
@@ -78,7 +82,10 @@ files changed since the last audit (determined from the incremental git diff).
    unjudgeable); **phase lag** — a gate that is met, or artifacts belonging to
    a later phase (design-level DRs, requirements, contracts) while the system
    sits in an earlier one; a dashboard `Gate` cell that disagrees with the
-   evidence. A met gate is reported as "propose advancing", never applied.
+   evidence. A gate that requires an agreed design counts **only** an
+   approved `design/<version>/` baseline — concept material
+   (`design/concept/`) is not evidence (`../_atlas/design-baselines.md`).
+   A met gate is reported as "propose advancing", never applied.
 6. **Open questions** — unresolved questions tagged as gating a phase (blocking).
    Verify the `project/overview/open-questions.md` index against the per-system
    and per-workstream files: blocking questions missing from the index, and
@@ -101,14 +108,16 @@ files changed since the last audit (determined from the incremental git diff).
     - `overview/TASKS.md` — every owner's every task (all statuses) mirrored
       from the local `TASKS.md` files; summary counts match. Report missing,
       stale, or extra mirrored tasks.
-    - `overview/DECISIONS.md` — one row per DR on disk; status column matches
-      each DR's status (an `active` row whose DR is superseded, or a recent DR
-      with no row, is drift).
+    - `overview/DECISIONS.md` — one row per DR on disk, in the table matching
+      its frontmatter `status:` (Proposed / Active decisions = accepted /
+      Superseded); owner column is `project` or the slash-joined nesting
+      path; links are exact relative paths (an `accepted` DR filed under
+      Proposed, or a recent DR with no row, is drift).
 
 ### Tier 2 — when DRs, system INDEX files, system maps, or research docs changed (moderate cost)
 
 7. **Mission alignment** — artifacts with missing `mission_link` or direction
-   that drifted from `mission.md` (hand off to `scope-check`).
+   that drifted from `mission.md` (report for user review).
 8. **Contradictions** — artifacts marked `contested`/`contradicts`, or
    same-topic artifacts asserting conflicting claims.
 10. **Quality signals** — `confidence: low` artifacts, and single-source claims
@@ -128,8 +137,8 @@ files changed since the last audit (determined from the incremental git diff).
     (including unrelated neighbours as disconnected nodes).
 17. **Research placement** — research docs in the wrong folder. Research lives
     in three homes: `<workstream>/research/`, `<system>/research/`, and
-    `project/conception/research/` (pre-system / whole-project). Check:
-    - A doc in `conception/research/` linked only from a single system's or
+    `project/research/` (pre-system / whole-project). Check:
+    - A doc in `project/research/` linked only from a single system's or
       workstream's artifacts and covering that scope → suggest moving to
       `<owner>/research/`.
     - A workstream research doc linked only from a single system's artifacts and
@@ -152,12 +161,27 @@ files changed since the last audit (determined from the incremental git diff).
     whose research references building something physical or a software
     artifact, with no system created to hold it. Report as a recommendation;
     the user decides; systems are never auto-created.
+20. **Design index & baselines** (`../_atlas/design-baselines.md`) —
+    `design/` existing without `design/INDEX.md`; `selected:` naming a
+    baseline folder that doesn't exist (or `none` while an approved baseline
+    sits on disk); flat files directly under `design/` (only `INDEX.md`,
+    `decisions/`, `concept/`, and version folders belong); baseline indexes
+    missing `approved_by:`/`approved_on:`/scope; system `INDEX.md` lacking a
+    Design section when `design/` exists; verbatim discussions that were
+    edited. Report-only — never reclassify or move content.
+21. **Next-reader gaps** — significant session-log turns (decisions, direction
+    shifts, findings) that never landed in an owning artifact. Report the gap;
+    never move content (`../_atlas/conventions.md` → "Write for the next
+    reader").
 
 ### Tier 3 — when DRs changed (expensive; the only check that writes, and only its own reports)
 
-16. **Decision conflicts** — scan Decision Records across every system's
-    `design/decisions/` and every workstream's `decisions/` for contradictory
-    claims on the same topic with no `supersedes` relationship between them.
+16. **Decision conflicts** — scan Decision Records across `project/decisions/`,
+    every system's `design/decisions/`, and every workstream's `decisions/` for
+    contradictory claims on the same topic with no `supersedes` relationship
+    between them. A `proposed` DR does not displace an `accepted` one — the
+    accepted decision stands until the proposal is itself accepted (at which
+    point the old DR moves to Superseded via `supersedes:`).
 
     **Primary detection happens earlier:** the pre-DR conflict scan in
     `overview/DECISIONS.md` (see `../_atlas/templates/overview/DECISIONS.md`) runs at
@@ -206,7 +230,7 @@ files changed since the last audit (determined from the incremental git diff).
     **Conflict lifecycle:** created (open) → resolved (user advises which DR to
     supersede; conflict updated to `status: resolved` with a resolution note) →
     auto-closed as stale (on every audit run, an open conflict whose related
-    DRs are no longer both `status: fresh` is set to `status: resolved` with
+    DRs are no longer both `accepted` is set to `status: resolved` with
     the note "DRs no longer active" — maintenance of audit's own report files).
 
 ## Tiered execution (efficiency)
@@ -223,12 +247,14 @@ it performs). Use the diff to select work:
 
 - **Tier 1 (always)**: checks 1-6, 9, 13-14, 19. Cheap scans; run even if
   nothing changed (catches drift from manual edits).
-- **Tier 2 (when relevant files changed)**: checks 7-8, 10-12, 15, 17-18. Run
-  only when the diff includes a system `INDEX.md`, `system-map.md`, research
-  docs, workstream files, or any file with frontmatter. Skip if the diff is
-  empty or only touches session logs.
+- **Tier 2 (when relevant files changed)**: checks 7-8, 10-12, 15, 17-18,
+  20-21. Run only when the diff includes a system `INDEX.md`,
+  `design/` content, `system-map.md`, research docs, workstream files, or any
+  file with frontmatter. Skip if the diff is empty or only touches session
+  logs.
 - **Tier 3 (when DRs changed)**: check 16. Run when the diff includes files in
-  any `design/decisions/` or workstream `decisions/` directory.
+  `project/decisions/`, any `design/decisions/`, or any workstream
+  `decisions/` directory.
 
 **Full pass**: run all three tiers if the state file is missing or corrupt, on
 explicit user request ("audit the wiki"), before ending a session, or at phase
@@ -242,8 +268,8 @@ pass (correct, just more tokens).
   correction ("tick mirrored in local file but not `overview/TASKS.md` — mirror
   it now").
 - Offer regeneration for a *badly* drifted roll-up: "`overview/TASKS.md` has 14
-  drifted rows — regenerate it from local TASKS.md files via orchestrator?"
-  Applied only after user approval.
+  drifted rows — regenerate it from the local TASKS.md files?" Applied only
+  after user approval.
 - Never act on subjective checks: mission alignment (7), freshness (9), quality
   signals (10), size/structure (12), research placement (17) are report-only.
 
@@ -287,8 +313,9 @@ Run the Atlas audit: FIRST verify the repo is conflict-free (halt and
 alert if not). Then run the incremental git diff to determine which
 tiers to execute (see ../_atlas/audit.md 'Tiered execution').
 Tier 1 (checks 1-6, 9, 13-14, 19) always runs. Tier 2 (checks 7-8,
-10-12, 15, 17-18) runs only if system INDEX files, system maps,
-research docs, workstream files, or files with frontmatter changed.
+10-12, 15, 17-18, 20-21) runs only if system INDEX files, design/
+content, system maps, research docs, workstream files, or files with
+frontmatter changed.
 Tier 3 (check 16) runs only if DRs changed.
 Audit VERIFIES, it does not write project content: report all findings
 (grouped by severity, with file paths and suggested inline corrections).

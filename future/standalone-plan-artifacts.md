@@ -1,6 +1,8 @@
 # Proposal: standalone plan artifacts ("write for the next reader")
 
-- **Status:** idea
+- **Status:** implemented in Atlas 3.0.0 (see `../shared/conventions.md` →
+  "Write for the next reader", `../shared/decision-record.md`,
+  `../shared/templates/overview/DECISIONS.md`)
 - **Origin:** CIA planning, 2026-12-20 — JD asked that the substantive
   reasoning produced in chat (including a full spike report) live in the
   plan itself, for collaborators who never saw the conversation.

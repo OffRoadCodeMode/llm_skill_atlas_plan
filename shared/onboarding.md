@@ -46,14 +46,14 @@ one open question first, then rounds (`../_atlas/interview.md`). Adapt the wordi
    │   ├── mission.md             # the anchor; confirmed on day one
    │   ├── DASHBOARD.md           # scoreboard: phase/status per system, milestones
    │   ├── systems/
-   │   │   ├── system-a/          # in design: research/, design/decisions/, TASKS.md
+   │   │   ├── system-a/          # in design: research/, design/{INDEX,decisions/,concept/}, TASKS.md
    │   │   │   └── workstreams/   # a process owned by system-a (nested)
    │   │   └── system-b/          # still in research; its research goals + research/
    │   ├── workstreams/
    │   │   └── workstream-a/      # a process serving the whole project
    │   ├── overview/              # always-current roll-ups: all tasks, all decisions,
    │   │                          # open questions, costs, risks
-   │   └── conception/research/   # exploration that predates any system
+   │   └── research/              # exploration that predates any system
    └── sessions/                  # CURRENT_STATE.md + dated logs
    ```
 
@@ -143,7 +143,7 @@ sessions/week-01/YYYY-MM-DD.md  ← ../_atlas/templates/session-log.md; first en
 **Everything else emerges** — do NOT create it at onboarding:
 
 - **Container folders** (`project/systems/`, `project/workstreams/`,
-  `project/conception/`, `sessions/conflicts/`) appear with their first
+  `project/research/`, `sessions/conflicts/`) appear with their first
   content (first system, first workstream, first pre-system research doc,
   first conflict report). Git doesn't track empty folders anyway — no
   placeholder files, no MOC indexes (see `../_atlas/conventions.md` →
@@ -186,7 +186,7 @@ systems will be built around is that system's research goal, not a workstream.
 
 It's normal — and often ideal — to do **general research before any system
 exists**. Early research (vehicle selection, site surveys, technology surveys,
-market analysis) lives in `project/conception/research/` — the pre-system
+market analysis) lives in `project/research/` — the pre-system
 exploration space — or in a **workstream's** `research/` folder if the research
 is part of a defined process (see `../_atlas/workstreams.md`). Don't rush to
 scaffold systems just to have a place for research. Systems become worth
@@ -225,7 +225,7 @@ Atlas is this response; concrete output is the trust signal. Present:
    yet — state that systems and registers emerge as the project develops, so
    the repo never fills with placeholder files.
 4. **The recommended next step**: typically early research (into
-   `conception/research/`) or proposing the first system from the interview
+   `project/research/`) or proposing the first system from the interview
    context.
 
 Then append a session-log entry

@@ -4,12 +4,14 @@ description: Bridge the Atlas plan to a dev tracker or team. Standalone mode
   writes a dated pointer-only handoff doc in project/handoffs/. Host-
   integrated mode (PackHound) runs the pre-G0 sprint readiness check on
   FEAT-NNN specs. Use when planning is ready to become build work.
-version: 2.1.0
+version: 3.0.0
 triggers: [user]
 disable-model-invocation: true
 ---
 
 # atlas-handoff — Atlas → Dev bridge
+
+**Existing plan:** First compare both plan stamps (`AGENTS.md`, `project/DASHBOARD.md`) with `../_atlas/VERSION`. On any mismatch or uncertainty, pause writes and follow `../_atlas/changelog.md` → Upgrade protocol.
 
 Soft dependency: `FEAT-NNN-<slug>.md` specs and/or a stabilized `MVP.md`.
 Two modes — pick by host (`../_atlas/hosts/<host>.md`).
@@ -18,12 +20,18 @@ Two modes — pick by host (`../_atlas/hosts/<host>.md`).
 
 Write `project/handoffs/YYYY-MM-DD-<slug>.md` from
 `../_atlas/templates/handoff.md`. **Pointer-only**: links to `INDEX.md`s,
-`MVP.md`, active DRs, feature specs, standards, contracts, glossary — never
-copied content, so the plan stays the source of truth. Add a `Notes` line
-for sequencing (`depends_on:` chains) and hazards.
+`MVP.md`, the **agreed design baseline** (`<sys>/design/<version>/` — name
+the exact version, or note *no agreed design yet*), active DRs, feature
+specs, standards, contracts, glossary — never copied content, so the plan
+stays the source of truth (`../_atlas/design-baselines.md`). Add a `Notes`
+line for sequencing (`depends_on:` chains) and hazards.
 
 Before writing, run the readiness check (below) and report failures —
 write the handoff anyway if the user wants a partial handoff, noting gaps.
+Also **reconcile the recent session logs against the owning artifacts**:
+significant logged outcomes (a choice made, a spike concluded, a scope
+agreed) must have landed in their DR/spec/baseline/index — report any
+reasoning that lives only in the log.
 
 ## Mode B — Host-integrated (PackHound: pre-G0 readiness check)
 
@@ -47,6 +55,18 @@ Runs before sprint cards are cut (see
    `systems/<sys>/standards.md`) **and** cross-system architectural/
    communication patterns are documented (contracts, system-map edges, DRs).
    Missing either → warn prominently; the sprint is not ready.
+8. **Agreed baseline** — each spec's scope traces to an approved
+   `design/<version>/` baseline via its explicit frontmatter `baseline:` link
+   (`../design/<version>/INDEX.md`), for the *exact* scope/version being
+   handed off. A missing `baseline:` link is **not** inferred from the design
+   index's `selected:` — flag it as a spec gap. Concept material — however
+   polished — is not readiness
+   (`../_atlas/design-baselines.md` → "Gates, handoff, resume").
+
+Before verdicts, **reconcile the recent session logs against the owning
+artifacts**: significant logged outcomes must have landed in their DR/spec/
+baseline — a spec judged "ready" whose underpinning choice exists only in a
+log is `not ready: reasoning not in owning artifact`.
 
 Output: per-spec verdicts (`ready` / `not ready: <reasons>`), a blocking
 summary, and the recommended next action (fix specs → `atlas-design`, or

@@ -38,6 +38,17 @@ Spike: [feed-parse-benchmark](spikes/feed-parse-benchmark/spec.md).
 |----|--------------------------------|--------|-------------|
 | RG-001 | Where deduplicated entries are stored | answered | [DR-001](design/decisions/DR-001-sqlite-dedup-store.md) |
 
+## Design
+Selected baseline: [MVP](design/MVP/INDEX.md) — `approval: partial`
+(product-owner, 2026-10-24; dedup storage only). Material in
+`design/concept/` is context only; DRs cover their stated choices.
+Index: [design/INDEX.md](design/INDEX.md).
+
+## Design discussions
+| Date | Discussion | Form | Outcome |
+|------|-----------|------|---------|
+| 2026-10-24 | [dedup storage for MVP](design/concept/discussions/2026-10-24-dedup.md) | synthesis | MVP baseline approved for storage only |
+
 ## Relationships
 None yet — only system in the project.
 
@@ -47,6 +58,7 @@ Code repo: https://github.com/offroadcodemode/nightowl (created, empty)
 ## Contents
 > Maintained inline; verified by audit.
 
-- [Design](design/) — [decisions](design/decisions/)
+- [Design](design/INDEX.md) — selected: [MVP](design/MVP/INDEX.md) (partial);
+  [decisions](design/decisions/), [concept](design/concept/)
 - [Spikes](spikes/) — [feed-parse-benchmark](spikes/feed-parse-benchmark/spec.md)
 - [Tasks](TASKS.md)

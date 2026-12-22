@@ -5,12 +5,14 @@ description: Shape or re-baseline the project's MVP and release slices.
   (MVP|MVP-light|Later|Out), Sharp Frontier vs Fog of War, Estimate
   Headroom, out-of-scope links, and candidate system promotion. Use when
   scoping a release, cutting features, or re-planning after drift.
-version: 2.1.0
+version: 3.0.0
 triggers: [user]
 disable-model-invocation: true
 ---
 
 # atlas-mvp — Shape the MVP / release slice
+
+**Existing plan:** First compare both plan stamps (`AGENTS.md`, `project/DASHBOARD.md`) with `../_atlas/VERSION`. On any mismatch or uncertainty, pause writes and follow `../_atlas/changelog.md` → Upgrade protocol.
 
 Hard dependency: an Atlas project with `mission.md` (`/atlas-new` first).
 Template: `../_atlas/templates/mvp.md`. Interview style:
@@ -20,6 +22,13 @@ Template: `../_atlas/templates/mvp.md`. Interview style:
 A healthy MVP doc has two honest halves: the **Sharp Frontier** (decided,
 traced to DRs/specs) and the **Fog of War** (named `Not yet specified`
 unknowns — visible, never silently assumed).
+
+**Slices are not design baselines.** `MVP`, `MVP-light`, `Later`, `Out` mark
+feature scope; a `design/<version>/` baseline marks agreed *design*. MVP and
+V1 are distinct baselines unless MVP.md maps them explicitly — record the
+release↔baseline mapping in MVP.md as baselines are approved
+(`../_atlas/design-baselines.md` → "Versions and releases"). Including a
+feature in the MVP is not design approval.
 
 ## Shaping (first pass)
 

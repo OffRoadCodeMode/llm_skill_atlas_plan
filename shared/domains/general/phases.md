@@ -8,7 +8,7 @@ conversion, event, personal build). Each **system** tracks its own phase in its
 |-------|-------------|--------------------------|
 | **plan** | Defining the project, its mission and scope | Mission written, initial systems identified, `DASHBOARD.md` created |
 | **research** | Investigating options, approaches, constraints | Every research goal (`RG-XXX`, system INDEX → "Research goals") answered by a DR or dropped with a reason; supporting research docs reviewed; open questions logged |
-| **design** | Designing the solution | Design docs created, DRs for key decisions, diagrams where useful |
+| **design** | Designing the solution | Design docs created, DRs for key decisions, diagrams where useful; the agreed scope for the next phase recorded as a `design/<version>/` baseline where the project uses releases (concept material never counts — `../../design-baselines.md`) |
 | **execute** | Building / doing the work | Work in progress, tasks tracked, progress visible on dashboard |
 | **review** | Testing, validating, refining | Validation complete, issues logged, ready for completion |
 
@@ -36,7 +36,7 @@ one-way doors. If new information invalidates a design, move the system back to
 ## Gates need evidence
 
 A system advances only when every exit criterion is satisfied by a **named
-artifact**. `audit` verifies the gate; `scope-check` confirms alignment with
+artifact**. `audit` verifies the gate; the advance must still align with
 `mission.md`. Unmet criteria or unresolved blocking open questions hold the gate.
 
 ## Propose advancing — don't wait to be asked

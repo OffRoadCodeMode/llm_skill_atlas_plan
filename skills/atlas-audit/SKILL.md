@@ -3,16 +3,18 @@ name: atlas-audit
 description: >
   Read-only integrity, drift, gate, and conflict check for an
   Atlas project. Runs `../_atlas/scripts/atlas-check.py` (Tier 1 mechanical), then
-  semantic checks (Tier 2) and DR conflict detection (Tier 3). Detects
-  atlas: 1.x projects and offers guided migration. Never mutates project
-  content. Use for periodic health checks, scheduled audits, or before
-  relying on the plan.
-version: 2.1.0
+  semantic checks (Tier 2) and DR conflict detection (Tier 3). Reports
+  version-stamp mismatches and suggests /atlas-resume — never migrates.
+  Never mutates project content. Use for periodic health checks, scheduled
+  audits, or before relying on the plan.
+version: 3.0.0
 triggers: [user]
 disable-model-invocation: true
 ---
 
 # atlas-audit — Verify, never repair
+
+**Existing plan:** First compare both plan stamps (`AGENTS.md`, `project/DASHBOARD.md`) with `../_atlas/VERSION`. On any mismatch or uncertainty, pause writes and follow `../_atlas/changelog.md` → Upgrade protocol.
 
 Audit verifies that Atlas's inline discipline held; it reports, proposes,
 and escalates — it **never rewrites project content** (its only writes are
@@ -52,6 +54,14 @@ Full checks: `../_atlas/audit.md` and the script's `--help`.
 - **Placement** — `project/research/` docs that belong to a system/
   workstream; workstreams that are proto-systems; MVP Fog-of-War items that
   are now decidable.
+- **Design honesty** (`../_atlas/design-baselines.md`) — `design/` exists
+  without `design/INDEX.md`; `selected:` pointing at a nonexistent baseline;
+  flat files under `design/` that belong in `concept/`; baseline indexes
+  missing approver/date/scope; **gate or handoff claims resting on concept
+  material** (concept ≠ approval — report only, never reclassify).
+- **Next-reader gaps** — significant session-log turns that never landed in
+  an owning artifact (DR, spec, design doc): report the gap, don't move
+  content.
 - **Gate honesty** — dashboard Gate cells vs. actual evidence.
 
 ## Tier 3 — DR conflict detection
@@ -62,14 +72,14 @@ Scan `overview/DECISIONS.md` + all DRs for same-topic disagreements without
 resolution paths) and a headline in the report. Details:
 `../_atlas/audit.md` → "Canonical audit prompt".
 
-## v1.x detection & migration
+## Version stamp check (report only)
 
-If `AGENTS.md`/`DASHBOARD.md` stamps `atlas: 1.x` (or predates the stamp),
-offer guided migration: map `project/conception/research/` →
-`project/research/`, rename `DR-NNN.md` → `DR-NNN-<slug>.md` (optional),
-add `commitment:` to DRs, create `MVP.md`/`out-of-scope.md` on demand,
-split mirrored FEAT task rows out of `TASKS.md`, re-stamp `atlas: 2.1.0`.
-Each step needs user confirmation.
+Compare the `atlas:` stamps in `AGENTS.md` and `project/DASHBOARD.md` with
+`../_atlas/VERSION`. Any mismatch (or a missing/ambiguous stamp) is reported
+as a finding with one suggested action: **run `/atlas-resume`**, which offers
+and conducts the confirmed upgrade via `../_atlas/changelog.md` → Upgrade
+protocol. Audit **never** migrates, restamps, or writes project content on a
+mismatch — an old-stamped plan is a finding, not a fix target.
 
 ## Reporting
 

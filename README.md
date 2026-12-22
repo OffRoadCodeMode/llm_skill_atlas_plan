@@ -1,4 +1,4 @@
-# Atlas 2.0: a planning framework, delivered as 15 composable LLM skills
+# Atlas 3.0: a planning framework, delivered as 16 composable LLM skills
 
 **Atlas** turns a plain folder into a **goal-directed planning wiki**: it
 onboards a project, defines its mission, shapes an MVP slice, lets *systems*
@@ -17,13 +17,13 @@ standard relative links, Mermaid, YAML frontmatter.
 > but diverges: forward-looking, `system × phase` organised, and split into
 > single-purpose skills so only the verb in play costs context.
 
-## The 15 skills
+## The 16 skills
 
 | User-invoked (`/atlas-*`, zero always-on cost) | Purpose |
 |---|---|
 | `atlas` | Router — main flow, on-ramps, host table |
 | `atlas-new` | Onboard a project (greenfield + brownfield `baseline.md`) |
-| `atlas-resume` | Session start orientation & closeout (≤60-line CURRENT_STATE cap) |
+| `atlas-resume` | Session start orientation & closeout; offers/conducts confirmed plan upgrades |
 | `atlas-mvp` | Shape/re-baseline `project/MVP.md` (Sharp Frontier, Fog of War, Estimate Headroom) |
 | `atlas-challenge` | Opt-in Devil's Advocate red-team |
 | `atlas-questionnaire` | Async stakeholder discovery from blocking OQs |
@@ -32,13 +32,14 @@ standard relative links, Mermaid, YAML frontmatter.
 
 | Model-invoked (reachable by model + other skills) | Purpose |
 |---|---|
-| `atlas-decision` | Capture/supersede DRs (`DR-NNN-<slug>.md`, `commitment:`) |
+| `atlas-decision` | Capture/supersede DRs (`DR-NNN-<slug>.md`, `status:` + `commitment:`) |
 | `atlas-oq` | Log/triage/resolve open questions |
 | `atlas-research` | Goal-driven research (`RG-NNN`) |
 | `atlas-system` | Create/advance/split/retire systems & sub-systems |
 | `atlas-workstream` | Create/advance/complete process workstreams |
-| `atlas-design` | Architecture, contracts, `FEAT-NNN` specs, diagrams, spikes |
+| `atlas-design` | Architecture, contracts, `FEAT-NNN` specs, diagrams, spikes, design baselines |
 | `atlas-sync` | Reconcile shipped reality back into the plan |
+| `atlas-issues` | Append-only out-of-scope issue log (`ISSUE-NNN`) |
 
 All skills read the shared core (`shared/` — conventions, interview,
 governance, changelog, `hosts/`, `domains/`, `templates/`), referenced as
@@ -80,38 +81,42 @@ and follow it."*
 ## Validate
 
 ```bash
-python3 scripts/check-frontmatter.py                    # repo: 15 skills, version, split, links
+python3 scripts/check-frontmatter.py                    # repo: 16 skills, version, split, links
 python3 scripts/check-frontmatter.py --bundle <dir> --target packhound
 python3 scripts/atlas-check.py <plan-repo> [--strict]   # plan health: links, caps, DR/FEAT checks
 ```
 
 Zero dependencies: bash + Python 3 stdlib only — no Node.
 
-## Upgrading from Atlas 1.x
+## Upgrading a plan
 
-v2.0 is a **breaking restructure** (one skill → 15). Projects stamped
-`atlas: 1.x` keep working: legacy `DR-NNN.md` names are tolerated, and
-`/atlas-audit` detects the old stamp and offers guided migration
-(`conception/research/` → `project/research/`, `commitment:` on DRs,
-`MVP.md`/`out-of-scope.md` on demand, FEAT rows out of `TASKS.md`). History:
-`shared/changelog.md`.
+Atlas 3.0 is a **breaking change** (agreed-design baselines, DR status
+vocabulary, versioned upgrades). After updating the skills, run
+`/atlas-resume` on the plan — it compares the `atlas:` stamps in `AGENTS.md`
+and `project/DASHBOARD.md` with the installed `VERSION`, proposes the
+migration, and applies it only after an explicit yes, per the bundled
+per-release runbook: [`shared/changelog.md`](shared/changelog.md) →
+**Upgrade protocol**. `/atlas-audit` reports stamp mismatches but never
+migrates; skills carry no backwards-compatibility branches — migration notes
+live in the changelog.
 
 ## What's in the repo
 
 ```
-skills/               15 skills, each SKILL.md + agents/openai.yaml
-shared/               VERSION, conventions, interview, governance, changelog,
+skills/               16 skills, each SKILL.md + agents/openai.yaml
+shared/               VERSION, conventions, design-baselines, interview,
+                      governance, changelog (incl. Upgrade protocol),
                       hosts/, domains/{software,general}/, templates/
 scripts/              link-skills.sh, bundle-skills.sh,
                       check-frontmatter.py, atlas-check.py
 examples/             example-project (passes atlas-check clean)
-future/               Proposals (multi-skill restructure implemented in 2.0.0)
+future/               Proposals (see future/README.md for statuses)
 ```
 
 ## Status
 
-Current version: `shared/VERSION` (**2.0.0**); history in
-`shared/changelog.md`.
+Current version: `shared/VERSION` (**3.0.0**); history + upgrade runbook in
+[`shared/changelog.md`](shared/changelog.md).
 
 ## Contributing
 

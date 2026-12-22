@@ -28,7 +28,7 @@ gate and splits its decisions across two owners. Only when the process is a
 substantial named bundle of its own (many tasks, notes, several decisions) does
 it become a workstream — and then it is **nested** under that system.
 
-The `orchestrator` **recommends**; the user **confirms**. Workstreams emerge
+The agent **recommends**; the user **confirms**. Workstreams emerge
 as needed — don't pre-create them "just in case".
 
 ## Where workstreams live
@@ -178,7 +178,7 @@ Workstreams participate in the same overview roll-ups as systems:
 ## Research
 
 Research is a folder that can live in three places: a workstream's
-`research/`, a system's `research/`, or `project/conception/research/`
+`research/`, a system's `research/`, or `project/research/`
 (pre-system / whole-project exploration). See `../_atlas/research.md`
 for the full guide. Audit (check 17) flags misplaced research docs.
 

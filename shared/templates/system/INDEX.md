@@ -48,6 +48,22 @@ last one closes, propose advancing the phase.
 |----|--------------------------------|--------|-------------|
 | RG-001 | [decision question] | open | — |
 
+## Design
+[The **selected** agreed baseline — name the version and link it, e.g.
+[MVP](design/MVP/INDEX.md) — or write **No agreed design yet.** Mirrors
+`design/INDEX.md` → `selected:`; see `../_atlas/design-baselines.md`.
+Exploratory material lives in `design/concept/` and is context, never
+approval. Remove this section until the system has design work.]
+
+## Design discussions
+[Dated accounts of thinking: `design/concept/discussions/YYYY-MM-DD-topic.md`.
+Mark each link `verbatim` or `synthesis` and note its outcome. Remove this
+section if none.]
+
+| Discussion | Kind | Outcome |
+|------------|------|---------|
+| [YYYY-MM-DD — topic](design/concept/discussions/YYYY-MM-DD-topic.md) | verbatim \| synthesis | [what it led to] |
+
 ## Relationships
 How this system connects to others. Edges are recorded here and in the relevant
 system map in the same action — `project/overview/system-map.md` for a top-level
@@ -69,7 +85,7 @@ Link a contract artifact when one exists.
 
 - [Open questions](open-questions.md)
 - [Research](research/)
-- [Design](design/) — [decisions](design/decisions/), [diagrams](design/diagrams/)
+- [Design](design/INDEX.md) — [decisions](design/decisions/) (DRs, canonical), [concept](design/concept/) (exploration: docs, diagrams, contracts, discussions), baselines `design/<version>/` when approved
 - [Tasks](TASKS.md)
 - [Risks](risks.md)
 - [Costs](costs.md)

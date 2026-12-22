@@ -1,6 +1,7 @@
 # Design discussions: keep the history of thinking
 
-- **Status:** idea
+- **Status:** implemented in Atlas 3.0.0 (see `../shared/design-baselines.md`
+  → "Design discussions", `../shared/templates/design-discussion.md`)
 - **Origin:** CIA Vault, 2026-12-20. A meeting-to-dashboard walkthrough explored several ways the system might work before the team agreed a design.
 
 ## Problem

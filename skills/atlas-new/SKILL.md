@@ -3,14 +3,16 @@ name: atlas-new
 description: >
   Onboard a project into the Atlas planning framework — greenfield
   or brownfield. Creates mission.md, DASHBOARD.md, CURRENT_STATE.md, the
-  projects registry entry, and stamps atlas: 2.1.0. Use when starting
+  projects registry entry, and stamps atlas: 3.0.0. Use when starting
   planning for a project with no project/ folder yet.
-version: 2.1.0
+version: 3.0.0
 triggers: [user]
 disable-model-invocation: true
 ---
 
 # atlas-new — Onboard a project
+
+**Existing plan:** First compare both plan stamps (`AGENTS.md`, `project/DASHBOARD.md`) with `../_atlas/VERSION`. On any mismatch or uncertainty, pause writes and follow `../_atlas/changelog.md` → Upgrade protocol. Only onboard when no plan exists.
 
 Turn the working directory into an Atlas planning repo. Dependencies:
 `../_atlas/conventions.md`, `../_atlas/interview.md`, `../_atlas/onboarding.md`,
@@ -44,7 +46,7 @@ Ask once, don't assume:
    look them up; decisions are theirs — numbered rounds with recommendations.
 2. Scaffold the **day-one footprint** only:
    ```
-   AGENTS.md (from ../_atlas/templates/agents-root.md, stamp atlas: 2.1.0)
+   AGENTS.md (from ../_atlas/templates/agents-root.md, stamp atlas: 3.0.0)
    project/{mission.md,DASHBOARD.md} (+ baseline.md if brownfield)
    project/overview/{TASKS.md,DECISIONS.md}
    sessions/CURRENT_STATE.md (≤60 lines)
@@ -58,7 +60,7 @@ Ask once, don't assume:
 4. Register the project in `~/.atlas/projects.md` (name, plan path, domain,
    host, date). If the host overrides the registry location, use that (see
    your host file under `../_atlas/hosts/`).
-5. Stamp `atlas: 2.1.0` in root `AGENTS.md` and the `DASHBOARD.md` header.
+5. Stamp `atlas: 3.0.0` in root `AGENTS.md` and the `DASHBOARD.md` header.
 6. Record chosen companion skills in `AGENTS.md` (host file → "Companion").
 
 ## Finish

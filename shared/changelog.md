@@ -4,6 +4,199 @@ All notable changes to the Atlas framework itself. Format: reverse chronological
 Bump `shared/VERSION` (semver) for convention changes; each skill's `version:` field mirrors it;
 a major bump signals breaking convention changes.
 
+This file is also the **per-release agent runbook** for plan upgrades — the
+Upgrade protocol below and each release's migration notes live here, not
+replicated in the active skills.
+
+## Upgrade protocol
+
+The plan root is the directory containing `project/` (also check
+`plan/project/`). Compare the `atlas: X.Y.Z` headers in its `AGENTS.md` and
+`project/DASHBOARD.md` against the installed `VERSION`. Never infer a version
+from a folder or rewrite a stamp to suppress a warning.
+
+**Workflow:**
+
+1. **Both stamps match the installed VERSION** → proceed normally.
+2. **Missing, ambiguous, or conflicting stamps** → ask the user to identify or
+   confirm the correct source version before planning anything. Never fix
+   them silently — not even by "repairing" one file to match the other. If a
+   stamp claims a *newer* version than the installed one, never downgrade it
+   — stop and report.
+3. **Confirmed source = current, but the stamps are broken** (one file
+   missing/mangled, a stray second stamp) → present a small *repair* plan
+   ("restore `atlas: X.Y.Z` in `DASHBOARD.md`") and get the same explicit
+   consent + `--strict` validation as a migration before restamping.
+4. **Older stamps** → read only the *intervening* release sections below,
+   oldest first. **If no documented path exists** — an intervening release
+   lacks migration notes, or the stamped version predates the changelog's
+   coverage — **stop** and obtain the notes or the user's direction before
+   touching the plan. With a path in hand:
+   - Inspect the working tree and inventory what is actually on disk —
+     including nested systems and workstreams.
+   - Show a concise list of what changed between the stamped version and the
+     installed one, plus a proposed source→target map for this plan.
+   - Link the fixes you would apply and flag the uncertainties you could not
+     resolve from the notes.
+   - **Ask once, explicitly, and wait** — e.g. *"This plan uses Atlas
+     \<from\>; installed is \<to\>. Apply this migration to \<plan
+     root\>?"* Await an explicit yes **before any edit** — including session
+     logs and stamps.
+5. **No, silence, an unattended run, or an audit context** → leave the plan
+   untouched and report the mismatch. No current-version writes: do not apply
+   new conventions to an old-stamped plan. Host approval rules still apply
+   (on PackHound, plan changes go through G0). Only `/atlas-resume` or an
+   explicit user-directed agent migration applies an upgrade after consent.
+
+**Rules while migrating:**
+
+- Preserve unrelated work — no overwrites or deletions of content the
+  migration does not own. Handle partial or re-run migrations by diffing
+  against the target state, and resolve ambiguity with the plan's owner.
+- Approval to migrate is approval to *restructure* — it does not approve
+  designs, baselines, or decisions. Content-level agreement still needs its
+  own human confirmation.
+- **Never restamp at intermediate versions.** When bridging several releases,
+  apply every intervening release's notes in order and stamp only the final
+  target — `atlas: 2.1.0` written mid-migration would misrepresent an
+  incomplete upgrade.
+- Validate the result with
+  `python3 ../_atlas/scripts/atlas-check.py <plan-root> --strict` — where
+  `../_atlas/` in executable commands resolves from the **invoking skill's
+  `SKILL.md` location** (the installed Atlas directory — use its installed
+  absolute path when clearer), not the plan root; nothing is copied or
+  installed into the plan. It exits 1
+  on the known stamp errors while the plan is still old-stamped — **inspect
+  the findings, don't rely on the exit code alone**: the only expected
+  findings before restamping are the version-stamp ones. Review all links,
+  owner scope, and gate cells; flag stale gate claims rather than blessing
+  them.
+- When validation is otherwise clean, update **both** stamps (`AGENTS.md` and
+  `project/DASHBOARD.md`) **last, together** — to the final target only —
+  rerun `--strict`, and report what changed and what gaps remain.
+- On failure, leave the prior stamps in place (or restore just the stamp
+  edits) — the stamp records the last *successfully applied* version. Never
+  auto-commit a migration, and never touch repositories outside the plan root
+  (code repos keep their own contents).
+
+## 3.0.0 — 2026-12-22
+
+**Breaking: agreed design is separated from concept work, and every skill
+checks the plan's version before writing.**
+
+- **Concept vs agreed design** (`shared/design-baselines.md`, new). A system's
+  `design/` folder now has an `INDEX.md` (`type: design-index`, `selected:`),
+  a canonical `decisions/` home across versions, a `concept/` space for
+  working material (docs, `diagrams/`, `contracts/`,
+  `discussions/YYYY-MM-DD-topic.md`), and per-release `design/<version>/`
+  baselines holding only explicitly approved content (`type: design-baseline`,
+  `approval: partial | approved`, human approver/date/scope/provenance
+  required). No other flat design content. Nothing but real human confirmation
+  approves a design — not folder, phase, DR, `status: fresh`, MVP slice,
+  merge, spike, or shipment.
+- **Design discussions** — dated `concept/discussions/` records keep the
+  history of thinking: verbatim captures unchanged (no frontmatter, no body
+  links), syntheses written up with examples/options/uncertainty/OQs; the
+  system index carries markers, outcomes, and backlinks.
+- **Write for the next reader** (`shared/conventions.md`) — rationale,
+  uncertainty, and limitations live in the owning artifact, proportional to
+  the choice; chat and handoffs link rather than replace; the session log is
+  reconciled against owning artifacts at closeout.
+- **Decision records** — DR state moves into frontmatter:
+  `status: proposed | accepted | superseded` (the `## Status` body line is
+  gone; `commitment:` stays independent). `overview/DECISIONS.md` gains a
+  `## Proposed` table; owners are `project` or slash-joined nesting names.
+  Three homes reaffirmed: `project/decisions/`, `<sys>/design/decisions/`,
+  `<ws>/decisions/`. Only *accepted* DRs close what they settle; superseded
+  DRs stay canonical in place.
+- **Versioned upgrades** — every skill carries an *Existing plan* precondition
+  comparing both plan stamps with `VERSION`; the Upgrade protocol (above) is
+  the bundled per-release runbook. The router and `/atlas-resume` offer and
+  conduct confirmed upgrades; `/atlas-audit` only reports a mismatch and
+  suggests `/atlas-resume` — it never migrates. Old-version branches and
+  compatibility shims are removed from the active skills.
+- **New templates:** `templates/design-index.md`, `design-baseline.md`,
+  `design-discussion.md`.
+- **No operational backward compatibility** — skills and conventions describe
+  the current layout only; migration notes live here in the changelog.
+
+### Upgrading a plan: 2.1.0 → 3.0.0
+
+Follow the Upgrade protocol, then apply this checklist — report the proposed
+map and get explicit consent **before any edit**:
+
+1. **Inventory** every system and workstream on disk (nested ones too);
+   compare against the dashboard.
+2. **Sort design material.** For each `design/` folder: move
+   `design/discussions/`, `design/diagrams/`, `design/contracts/`, and loose
+   design docs into `design/concept/…` — **unless** explicit evidence
+   (named approver role, `approved_on` date, scope, version, provenance)
+   shows the material was agreed for an exact baseline; create
+   `design/<version>/` only for that evidenced material, recording those
+   fields in its `INDEX.md`. Keep the source material in `concept/` and
+   **link** it from the baseline's Sources — don't move the source away.
+   Resolve unknowns with the owner *before* moving anything; never
+   auto-approve from a path.
+3. **Label historical captures by evidence, not assumption.** Distinguish
+   *actual* verbatim captures (meeting notes, pasted conversation) from prior
+   written-up syntheses — don't presume everything old is verbatim. Mark each
+   in the index accordingly; write up syntheses where a reader needs them.
+   Carry each discussion's date, marker, and outcome into the system index's
+   *Design discussions* list — do not edit verbatim text (to redact, withhold
+   the file, or label it a synthesis instead — never alter it).
+4. **Indexes.** Create `design/INDEX.md` and the *Design* section in each
+   system `INDEX.md` (selected version + link, or "No agreed design yet").
+   `selected:` is `none` unless a baseline is evidenced — and when several
+   approved baselines exist, **choose the selected version with the owner**,
+   don't guess. Use the indexes to express state — not prose scattered in
+   folders.
+5. **Rebuild references both directions** — external callers, the system map,
+   feature specs, session logs, INDEX Contents: everything that pointed at
+   old `design/` paths (including any `DR-NNN.md` → `DR-NNN-<slug>.md`
+   renames), and backlinks from moved artifacts. Preserve verbatim text;
+   repair links around it. Preserve supersession references — an old
+   `## Status: Superseded by [DR-002](…)` body line carries a link that must
+   land in the `supersedes:`/Superseded-table record, not be dropped. Never
+   edit immutable histories (verbatim captures, concluded spike results,
+   closed session logs) and never touch repositories outside the plan root.
+6. **Decision records.** Keep DR identity, `commitment:`, and homes
+   unchanged. Move each DR's explicit `## Status` body line into frontmatter
+   `status: proposed | accepted | superseded` — `status: fresh` alone is *not*
+   evidence of acceptance; where acceptance isn't recorded, mark `proposed`
+   and list the ambiguity for the owner. Ensure canonical `DR-NNN-<slug>.md`
+   filenames.
+7. **DECISIONS.md.** Rebuild the three tables (Proposed / Active decisions /
+   Superseded) with exact relative links and exact owners — `project` or
+   slash-joined nesting names (`van/electrical`, `van/cad-design`), omitting
+   `systems/` and `workstreams/` markers.
+8. **Preserve** evidence, `Delivery:` lines, `release:` mappings, phases, and
+   gate cells exactly. Update `AGENTS.md` house rules, each design index's
+   `selected:`, and — only when `project/MVP.md` exists — its
+   release↔baseline mapping (MVP and V1 are distinct unless explicitly
+   mapped). For each FEAT with an evidenced exact approved scope, add
+   `baseline: ../design/<version>/INDEX.md`. Otherwise omit it, report not
+   ready; never guess from `release:` or `selected:`.
+9. **Review the gaps without inventing history** — where approval evidence is
+   absent, record open questions for the owner instead of fabricating
+   approver, date, or scope.
+10. **Validate then stamp** — `atlas-check.py <plan-root> --strict` clean of
+    everything except known version findings; then stamp `atlas: 3.0.0` in
+    `AGENTS.md` and `DASHBOARD.md` together, last, and rerun.
+
+**Example source→target map** (what step 4 of the protocol shows the user):
+
+```
+design/decisions/DR-001.md              → design/decisions/DR-001-sqlite.md   (+ status: accepted, commitment: committed)
+design/diagrams/flow.md                 → design/concept/diagrams/flow.md     (exploratory — no approval evidence)
+design/notes.md                         → design/concept/notes.md
+(meeting paste, dated)                  → design/concept/discussions/2026-10-24-dedup.md  (verbatim)
+(evidence: owner approved dedup store   → design/MVP/INDEX.md                 (type: design-baseline, approval: partial,
+ for MVP on 2026-10-24)                                              approved_by: product-owner, approved_on: 2026-10-24)
+design/INDEX.md                         → new: type: design-index, selected: MVP
+project/overview/DECISIONS.md           → Proposed / Active decisions / Superseded tables, owner=feed-collector, exact links
+AGENTS.md + project/DASHBOARD.md        → atlas: 3.0.0 (both, last, together)
+```
+
 ## 2.1.0 — 2026-12-17
 
 **Issue log + code-pointer verification.**
@@ -23,6 +216,22 @@ a major bump signals breaking convention changes.
   claims until verified against code; invariants name their enforcing
   module/function; state diagrams use literal status values and name each
   transition's writer; separate *today* from *intent*.
+
+### Upgrading a plan: 2.0.0 → 2.1.0
+
+Small, mostly additive step — apply after the 2.0.0 notes (and any earlier
+ones) are done:
+
+1. **Issue log on demand** — create `project/overview/issue-log.md` from
+   `templates/overview/issue-log.md` only when the first `ISSUE-NNN` is
+   logged; nothing to backfill.
+2. **Code-pointer checks** — optional: if code repos are checked out locally,
+   record the mapping and start passing `--code-repo <owner/repo>=<path>` (or
+   `--code-root <dir>`) to `atlas-check.py`; unmapped repos never fail.
+3. **Accuracy rules** — no file moves; apply the "code is the truth" wording
+  to specs and invariants going forward.
+4. If upgrading further, continue to the next release without stamping;
+   otherwise validate and stamp both files per the upgrade protocol.
 
 ## 2.0.0 — 2026-12-15
 
@@ -48,6 +257,28 @@ model-invoked), backed by one `shared/` core and validated by
   vendored bundles are read-only with a gated `atlas-upstream` feedback loop.
 - **Retired/folded into skills:** `orchestrator`, `scope-check`, `session-log`,
   `sync-tasks`, `traceability`, root `SKILL.md`, `references/`, `templates/`.
+
+### Upgrading a plan: 1.x → 2.0.0
+
+(These steps used to live in the audit skill's "guided migration"; they moved
+here when the per-release runbook centralised in this changelog — audit now
+only reports version mismatches.)
+
+1. **Research path** — `git mv project/conception/research project/research`
+   (if `project/research` already exists, move the contents instead — never
+   nest it inside itself) and repoint links (`project/research/` is the
+   pre-system home now).
+2. **DR filenames** — rename `DR-NNN.md` → `DR-NNN-<slug>.md` (canonical
+   slug); update inbound links and the `DECISIONS.md` rows.
+3. **DR frontmatter** — add `commitment: directional | committed` to every DR
+   (pre-system leanings are `directional`).
+4. **On-demand files** — create `project/MVP.md` and
+   `project/overview/out-of-scope.md` only when first needed.
+5. **FEAT mirrors** — remove mirrored `FEAT-NNN` rows from `TASKS.md`; coding
+   tasks live in the dev tracker, the spec's `Delivery:` line is the only
+   write-back.
+6. If upgrading further, continue to the next release without stamping;
+   otherwise validate and stamp both files per the upgrade protocol.
 
 ## 1.7.0 — 2026-11-25
 
@@ -349,8 +580,9 @@ need a one-time migration (below).
 
 Apply via the governance "After pulling a skill update" flow:
 
-1. `git mv project/shared project/overview`; move `overview/research/` to
-   `project/conception/research/`.
+1. `git mv project/shared project/overview` (if `project/overview` already
+   exists, move the contents instead — never nest it inside itself); move
+   `overview/research/` to `project/conception/research/`.
 2. Repoint `shared/` links to `overview/` (audit check 1 catches stragglers).
 3. Delete pure-MOC `INDEX.md` files (root, `project/`, `systems/`,
    `workstreams/`, `overview/`, `conception/`, `sessions/`) and per-system

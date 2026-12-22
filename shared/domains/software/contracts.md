@@ -27,9 +27,12 @@ These choices are almost always DR-worthy (hard to reverse, architectural).
 
 A **contract** is a named artifact describing one interface:
 
-- Location: `<sys>/design/contracts/<name>.md` (the *producing* system owns
-  it), or a formal spec file — OpenAPI, Protobuf, JSON Schema — committed in
-  the owning system's folder or code repo and linked from the plan.
+- Location: `<sys>/design/concept/contracts/<name>.md` while being worked
+  (the *producing* system owns it); an approved contract publishes the
+  accepted pieces into `<sys>/design/<version>/contracts/` with its baseline
+  while the source stays in `concept/contracts/` (`../../design-baselines.md`). A formal spec file — OpenAPI, Protobuf,
+  JSON Schema — committed in the owning system's folder or code repo may
+  replace or accompany it, linked from the plan.
 - Template: `templates/contract.md`.
 - **Link it from both sides**: producer `INDEX.md` (Contents/Relationships)
   and consumer `INDEX.md` Relationships, plus a `system-map.md` edge that

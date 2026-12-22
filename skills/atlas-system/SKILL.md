@@ -6,14 +6,17 @@ description: Create, evolve, split, retire, or advance Atlas systems and
   scope-checks at gates, and the pre-implementation standards/patterns
   warning. Use when a new buildable thing emerges or a system's phase
   changes.
-version: 2.1.0
+version: 3.0.0
 ---
 
 # atlas-system — System lifecycle
 
+**Existing plan:** First compare both plan stamps (`AGENTS.md`, `project/DASHBOARD.md`) with `../_atlas/VERSION`. On any mismatch or uncertainty, pause writes and follow `../_atlas/changelog.md` → Upgrade protocol.
+
 Full spec: `../_atlas/system-lifecycle.md`. Template:
 `../_atlas/templates/system/INDEX.md`. Phases per domain pack:
-`../_atlas/domains/<domain>/phases.md`.
+`../_atlas/domains/<domain>/phases.md`. Design baselines:
+`../_atlas/design-baselines.md`.
 
 ## Create
 
@@ -47,6 +50,11 @@ or `project/research/` work):
   concluded — advance feed-collector to requirements?"*
 - Every exit criterion must be satisfied by a **named artifact**; blocking
   OQs hold the gate. Never skip a phase silently — name skipped gates.
+- **Design-phase and later gates name the baseline.** Where a gate requires
+  an agreed design, it is satisfied only by an approved
+  `design/<version>/` baseline (exact scope + version — see
+  `../_atlas/design-baselines.md`). Concept material never counts, and a gate
+  never auto-advances on it.
 - **Pre-implementation warning:** before advancing a software system to
   `implementation`, verify per-system coding standards
   (`project/standards/coding-standards.md` and/or

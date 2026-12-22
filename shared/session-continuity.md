@@ -37,6 +37,12 @@ load `../_atlas/domains/<domain>/phases.md` and propose the advance (see
 "Propose advancing" there). Don't treat `phase` as a label: it's a claim the
 evidence must support.
 
+Then **name each system's design state** — read `<sys>/design/INDEX.md` →
+`selected:`: it identifies the agreed baseline (exact `design/<version>/`
+folder) or `none` — *no agreed design yet*. Treat `design/concept/` and
+discussions as labelled context only, never approved design — and say so when
+surfacing them (`../_atlas/design-baselines.md`).
+
 Then skim **`project/overview/TASKS.md`** — the global task roll-up is the
 actionable "what's next": in-progress and blocked items across every system
 and workstream, in one table.
@@ -129,7 +135,13 @@ weekly. The roll-up can piggyback on the cron audit.
 
 When wrapping up:
 
-1. Append a final daily-log entry with a "next steps" summary.
+1. Append a final daily-log entry with a "next steps" summary, then
+   **reconcile the log against the owning artifacts**: every significant turn
+   recorded this session (decision, direction shift, finding) should have
+   landed in its owning artifact — DR, design doc, spec, research doc.
+   Surface whatever is still stranded in chat/log before handoff; the log is
+   the safety net, not the archive (`../_atlas/conventions.md` → "Write for
+   the next reader").
 2. Update `CURRENT_STATE.md` if state changed.
 3. **Verify the roll-ups held.** Under the inline rule, `overview/TASKS.md`,
    `overview/DECISIONS.md`, the OQ/risk indexes, and dashboard rows should

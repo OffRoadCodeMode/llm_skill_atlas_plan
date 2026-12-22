@@ -8,6 +8,8 @@ Exit codes: 0 clean, 1 errors, 2 merge-conflict halt.
 Stdlib only.
 """
 import json, os, re, sys
+from datetime import date
+from pathlib import Path
 
 FINDINGS = []
 
@@ -38,7 +40,7 @@ def fm_of(path):
     for line in t[3:end].strip().splitlines():
         m = re.match(r"^([A-Za-z0-9_-]+):\s*(.*)$", line)
         if m:
-            fm[m.group(1)] = m.group(2).strip()
+            fm[m.group(1)] = re.split(r'\s+#', m.group(2), 1)[0].strip().strip("\"'")
     return fm
 
 def find_plan_root(path):
@@ -113,6 +115,136 @@ def feat_shipped(path):
         return False
     return re.search(r"^\s*Delivery:\s*(shipped|released)\b", t, re.I | re.M) is not None
 
+
+def check_stamps(base, project):
+    """Check #4: both plan stamps vs installed VERSION. Read-only — reports
+    findings, never repairs or restamps."""
+    installed = (Path(__file__).resolve().parents[1] / 'VERSION').read_text(encoding='utf-8').strip()
+    stamps = []
+    for path in (Path(base)/'AGENTS.md', Path(project)/'DASHBOARD.md'):
+        text = path.read_text(encoding='utf-8') if path.is_file() else ''
+        values = re.findall(r'(?im)^[ \t]*(?:>[ \t]*)?(?:Governed by Atlas[ \t]*[-—:][ \t]*)?atlas:[ \t]*([^\s]+)[ \t]*$',
+                            strip_fences(text))
+        if len(values) != 1 or not re.fullmatch(r'\d+\.\d+\.\d+', values[0]):
+            report('ERROR', 'Missing or ambiguous Atlas stamp; confirm source with user before upgrade', str(path))
+        else:
+            stamps.append(values[0])
+    if len(stamps) != 2:
+        return
+    if stamps[0] != stamps[1]:
+        report('ERROR', f'Conflicting Atlas stamps {stamps}; confirm source with user before upgrade')
+    elif stamps[0] != installed:
+        newer = tuple(map(int, stamps[0].split('.'))) > tuple(map(int, installed.split('.')))
+        action = 'update installed skills; never downgrade the plan' if newer else 'use /atlas-resume and changelog.md for a user-confirmed upgrade'
+        report('ERROR', f'Atlas stamp {stamps[0]} differs from installed {installed}; {action}')
+
+def sections(text):
+    """'## ' headings -> body text. Fenced code blocks stripped so inline
+    examples are not parsed as real sections/rows; inline `code` spans kept
+    (rollup cells may be code-formatted)."""
+    text = re.sub(r"```.*?```", "", text, flags=re.S)
+    parts = re.split(r'^##[ \t]+(.+?)[ \t]*$', text, flags=re.M)
+    return dict(zip(parts[1::2], parts[2::2]))
+
+def check_design(folder):
+    """Check #5b: validate a system's design/ folder — design index, baseline
+    frontmatter/sections, scope-link placement, selected: consistency."""
+    idx = folder / 'INDEX.md'
+    fm = fm_of(idx) or {}
+    if fm.get('type') != 'design-index':
+        report('ERROR', 'Expected design-index', str(idx))
+    versions = set()
+    baselines = []
+    for item in sorted(folder.iterdir()):
+        if item.name.startswith('.') or item.name in {'INDEX.md', 'concept', 'decisions', '_archive'}:
+            continue
+        p = item / 'INDEX.md'
+        data = fm_of(p) or {}
+        if (not item.is_dir() or data.get('type') != 'design-baseline'
+                or item.name in ('none', 'MVP-light', 'Later', 'Out')):
+            report('ERROR', 'Unclassified design material: use concept/ or a versioned baseline', str(item))
+            continue
+        versions.add(item.name)
+        baselines.append((item, p, data))
+    root = folder.resolve()
+    for item, p, data in baselines:
+        body = sections(p.read_text(encoding='utf-8'))
+        try:
+            date.fromisoformat(data.get('approved_on', ''))
+        except ValueError:
+            report('ERROR', 'Missing or invalid approved_on', str(p))
+        if (data.get('version') != item.name or data.get('approval') not in ('partial', 'approved')
+                or not data.get('approved_by', '').strip() or '<' in data.get('approved_by', '')):
+            report('ERROR', 'Invalid baseline version, approval or approved_by', str(p))
+        for heading in ('Approved scope', 'Sources', 'Gaps'):
+            if not body.get(heading, '').strip():
+                report('ERROR', f'Missing baseline section: {heading}', str(p))
+        # Approved scope must link concrete artifacts inside this or an
+        # explicitly inherited sibling version folder — never concept/,
+        # decisions/, an INDEX, or anything outside design/.
+        scope = body.get('Approved scope', '')
+        links = re.findall(r'\[[^\]]+\]\(([^)#\s]+)', scope)
+        if scope.strip() and not links:
+            report('ERROR', 'Baseline Approved scope needs concrete artifact links', str(p))
+        for link in links:
+            tgt = (p.parent / link).resolve()
+            try:
+                rel = tgt.relative_to(root)
+            except ValueError:
+                report('ERROR', f'Baseline scope link escapes design/: {link}', str(p))
+                continue
+            if (len(rel.parts) < 2 or rel.parts[0] not in versions
+                    or rel.parts[-1] == 'INDEX.md' or not tgt.is_file()):
+                report('ERROR', f'Baseline scope link outside a version folder: {link}', str(p))
+        srcs = body.get('Sources', '')
+        if srcs.strip() and not re.findall(r'\[[^\]]+\]\(([^)#\s]+)', srcs):
+            report('ERROR', 'Baseline Sources needs a provenance link', str(p))
+        gaps = body.get('Gaps', '').strip()
+        if data.get('approval') == 'partial' and gaps.lstrip('-* \t').strip().rstrip('.').lower() == 'none':
+            report('ERROR', 'Partial baseline must list its remaining Gaps (not "none")', str(p))
+    if fm.get('selected') not in versions | {'none'} or (versions and fm.get('selected') == 'none'):
+        report('ERROR', 'Invalid selected design baseline', str(idx))
+
+def verbatim_files(project):
+    """Discussion captures marked `verbatim` in system indexes — their literal
+    links are history, not active links to verify."""
+    files = set()
+    for idx in Path(project).rglob('INDEX.md'):
+        if '_archive' in idx.parts:
+            continue
+        fm = fm_of(idx) or {}
+        if fm.get('type') != 'system':
+            continue
+        try:
+            body = sections(idx.read_text(encoding='utf-8'))
+        except OSError:
+            continue
+        for line in body.get('Design discussions', '').splitlines():
+            cells = [c.strip().strip('`') for c in line.strip().strip('|').split('|')]
+            if 'verbatim' not in cells:
+                continue
+            for m in re.finditer(r'\[[^\]]+\]\((design/concept/discussions/[^/)#\s]+\.md)\)', line):
+                files.add(str(idx.parent / m.group(1)))
+    return files
+
+def decision_owner(parent):
+    """Owner ('project' or slash-joined nesting names) for a DR's decisions/
+    dir relative to project/, or None when the home is not canonical."""
+    if parent == Path('decisions'):
+        return 'project'
+    parts = parent.parts
+    if parts[-2:] == ('design', 'decisions') and len(parts) % 2 == 0:
+        pairs = parts[:-2]
+        if not pairs or any(k != 'systems' for k in pairs[::2]):
+            return None
+    elif len(parts) >= 3 and len(parts) % 2 == 1 and parts[-3::2] == ('workstreams', 'decisions'):
+        pairs = parts[:-1]
+        if any(k != 'systems' for k in pairs[:-2:2]):
+            return None
+    else:
+        return None
+    return '/'.join(pairs[1::2])
+
 def check_code_pointers(project, code_repo_map, code_root, strict):
     """Check #9: verify code pointers in active system docs against local
     checkouts. Runs only when at least one code repo is mapped."""
@@ -123,6 +255,8 @@ def check_code_pointers(project, code_repo_map, code_root, strict):
         if "_archive" in dp.split(os.sep) or "INDEX.md" not in fns:
             continue
         fm = fm_of(os.path.join(dp, "INDEX.md")) or {}
+        if fm.get("type") != "system":
+            continue
         repo = fm.get("repo")
         if not repo:
             continue
@@ -134,9 +268,13 @@ def check_code_pointers(project, code_repo_map, code_root, strict):
         files = [os.path.join(dp, "INDEX.md")]
         if "standards.md" in fns:
             files.append(os.path.join(dp, "standards.md"))
-        cdir = os.path.join(dp, "design", "contracts")
-        if os.path.isdir(cdir):
-            files += [os.path.join(cdir, fn) for fn in sorted(os.listdir(cdir)) if fn.endswith(".md")]
+        # Approved contracts only: design/<version>/contracts/*.md whose
+        # version folder is a real design-baseline (concept/draft contracts
+        # and the retired design/contracts/ path are not checked).
+        for c in sorted(Path(dp).glob("design/*/contracts/*.md")):
+            cfm = fm_of(c.parent.parent / "INDEX.md") or {}
+            if cfm.get("type") == "design-baseline":
+                files.append(str(c))
         fdir = os.path.join(dp, "features")
         if os.path.isdir(fdir):
             for fn in sorted(os.listdir(fdir)):
@@ -241,8 +379,11 @@ def main():
                  if os.path.basename(f) == "AGENTS.md"
                  or f.startswith(project + os.sep)
                  or f == os.path.join(sessions, "CURRENT_STATE.md")]
+    verbatim = verbatim_files(project)
     link_re = re.compile(r"\[[^\]]*\]\(([^)#\s]+)(#[^)]*)?\)")
     for f in check_set:
+        if os.path.normpath(f) in verbatim:
+            continue  # indexed verbatim capture: literal links are history
         text = strip_fences(open(f, encoding="utf-8").read())
         for m in link_re.finditer(text):
             tgt = m.group(1)
@@ -264,54 +405,92 @@ def main():
     else:
         report("WARN", "sessions/CURRENT_STATE.md missing", cs)
 
-    # ---- 4. version stamp
-    stamped = False
-    for cand in (os.path.join(base, "AGENTS.md"), os.path.join(project, "DASHBOARD.md")):
-        if os.path.isfile(cand):
-            t = open(cand, encoding="utf-8").read()
-            m = re.search(r"atlas:\s*v?([0-9.]+)", t, re.I) or re.search(r"Atlas\s+v([0-9.]+)", t, re.I)
-            if m:
-                stamped = True
-                if m.group(1).startswith("1."):
-                    report("INFO", f"project stamped atlas {m.group(1)} (v1.x — migration available via /atlas-audit)", cand)
-    if not stamped:
-        report("WARN", "no `atlas: <version>` stamp in AGENTS.md/DASHBOARD.md")
+    # ---- 4. version stamps vs installed VERSION (read-only; a mismatch is a
+    # finding for /atlas-resume — other checks still run on the old-stamped plan)
+    check_stamps(base, project)
 
-    # ---- 5. INDEX.md frontmatter + dashboard coverage
+    # ---- 5. INDEX.md frontmatter + dashboard coverage + design/ folders
     dash = os.path.join(project, "DASHBOARD.md")
     dtext = open(dash, encoding="utf-8").read() if os.path.isfile(dash) else ""
     for dp, _, fns in os.walk(project):
-        if "INDEX.md" in fns:
-            p = os.path.join(dp, "INDEX.md")
-            fm = fm_of(p)
-            if fm is None or fm.get("type") not in ("system", "workstream"):
-                report("WARN", "INDEX.md missing/invalid frontmatter type", p)
-            name = os.path.basename(dp)
-            if name not in dtext and fm:
-                report("WARN", f"INDEX '{name}' not covered in DASHBOARD.md", p)
+        if "INDEX.md" not in fns:
+            continue
+        p = os.path.join(dp, "INDEX.md")
+        parts = os.path.relpath(dp, project).split(os.sep)
+        # A real <sys>/design/INDEX.md or <sys>/design/<version>/INDEX.md is
+        # check_design's job — not the generic system/workstream INDEX check
+        # (a workstream or sibling named "design" still gets checked here).
+        if (len(parts) >= 3 and parts[-1] == "design" and parts[-3] == "systems"
+                and len(parts) % 2 == 1):
+            continue
+        if (len(parts) >= 4 and parts[-2] == "design" and parts[-4] == "systems"
+                and len(parts) % 2 == 0 and parts[-1] not in ("concept", "decisions")):
+            continue
+        fm = fm_of(p)
+        if fm is None or fm.get("type") not in ("system", "workstream"):
+            report("WARN", "INDEX.md missing/invalid frontmatter type", p)
+        name = os.path.basename(dp)
+        if name not in dtext and fm:
+            report("WARN", f"INDEX '{name}' not covered in DASHBOARD.md", p)
+        if fm and fm.get("type") == "system":
+            design = Path(dp) / "design"
+            if design.is_dir():
+                check_design(design)
 
-    # ---- 6. DRs: frontmatter + DECISIONS.md coverage
+    # ---- 6. DRs: canonical home + frontmatter + DECISIONS.md row match
     dec_roll = os.path.join(project, "overview", "DECISIONS.md")
     droll = open(dec_roll, encoding="utf-8").read() if os.path.isfile(dec_roll) else ""
-    dr_locs = [os.path.join(project, "decisions")]
-    for dp, _, fns in os.walk(project):
-        if os.path.basename(dp) == "decisions" and ("design" in dp or "workstreams" in dp):
-            dr_locs.append(dp)
-    dr_files = []
-    for loc in set(dr_locs):
-        if os.path.isdir(loc):
-            for fn in os.listdir(loc):
-                if re.match(r"^DR-\d+(-[A-Za-z0-9_-]+)?\.md$", fn):
-                    dr_files.append(os.path.join(loc, fn))
-    for p in dr_files:
+    headings = {"accepted": "Active decisions", "proposed": "Proposed",
+                "superseded": "Superseded"}
+    rows = []
+    for heading, body in sections(droll).items():
+        if heading not in headings.values():
+            continue
+        for line in body.splitlines():
+            cells = [c.strip().strip("`") for c in line.strip().strip("|").split("|")]
+            if len(cells) < 3 or not re.fullmatch(r"DR-\d+", cells[0]):
+                continue
+            m = re.search(r"\]\(([^)]+)\)", cells[-1])
+            rows.append((heading, cells[0], cells[1], m.group(1) if m else ""))
+    seen_ids = {}
+    for p in sorted(Path(project).rglob("DR-*.md")):
+        if "_archive" in p.parts:
+            continue
+        name = p.name
+        if not re.fullmatch(r"DR-\d+-[A-Za-z0-9_-]+\.md", name):
+            report("ERROR", "DR filename must be canonical DR-NNN-<slug>.md", str(p))
+            continue
+        # Canonical home: project/decisions/, (systems/<n>/)+design/decisions/,
+        # or (systems/<n>/)*(workstreams/<n>/)?decisions/.
+        owner = decision_owner(p.parent.relative_to(project))
+        if owner is None:
+            report("ERROR", "DR not in a canonical decisions/ home "
+                   "(project/decisions/, <sys>/design/decisions/, <ws>/decisions/)", str(p))
+            continue
+        dr_id = re.match(r"DR-\d+", name).group(0)
         fm = fm_of(p) or {}
         if fm.get("type") != "decision":
-            report("WARN", f"DR missing type: decision", p)
+            report("ERROR", "DR missing/invalid type: decision", str(p))
+        if fm.get("status") not in headings:
+            report("ERROR", "DR status must be proposed | accepted | superseded", str(p))
+        if fm.get("commitment") not in ("directional", "committed"):
+            report("ERROR", "DR commitment must be directional | committed", str(p))
         if "confidence" not in fm:
-            report("WARN", "DR missing confidence", p)
-        num = re.match(r"DR-(\d+)", os.path.basename(p)).group(1)
-        if os.path.basename(p) not in droll and f"DR-{num}" not in droll:
-            report("WARN", f"{os.path.basename(p)} not indexed in overview/DECISIONS.md", p)
+            report("WARN", "DR missing confidence", str(p))
+        if dr_id in seen_ids.setdefault(owner, set()):
+            report("ERROR", f"duplicate {dr_id} for owner '{owner}'", str(p))
+        else:
+            seen_ids[owner].add(dr_id)
+        expected = (headings.get(fm.get("status")), dr_id, owner,
+                    Path(os.path.relpath(str(p), os.path.dirname(dec_roll))).as_posix())
+        if expected in rows:
+            rows.remove(expected)
+        else:
+            report("ERROR", f"{name}: no matching DECISIONS.md row "
+                   f"(expected [{expected[0]}] | {dr_id} | {owner} | … | {expected[3]})", str(p))
+    for row in rows:
+        report("ERROR", f"DECISIONS.md row has no matching DR on disk: {row[1]} (owner {row[2]})",
+               dec_roll)
 
     # ---- 7. feature specs
     feat_ids = {}
@@ -329,6 +508,12 @@ def main():
         t = strip_fences(open(p, encoding="utf-8").read())
         if not re.search(r"^##\s+acceptance\s+criteria\b", t, re.I | re.M):
             report("WARN", "feature spec missing '## Acceptance criteria'", p)
+        baseline = (fm_of(p) or {}).get('baseline')
+        if baseline:
+            target = Path(p).parent / baseline
+            if (not re.fullmatch(r'\.\./design/[^/]+/INDEX\.md', baseline)
+                    or (fm_of(target) or {}).get('type') != 'design-baseline'):
+                report('ERROR', 'Feature baseline must link an agreed design/<version>/INDEX.md', p)
     task_rows = set()
     for dp, _, fns in os.walk(project):
         for fn in fns:

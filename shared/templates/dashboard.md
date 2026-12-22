@@ -2,7 +2,7 @@
 
 > Last updated: YYYY-MM-DD
 > Domain: <software | general | custom>
-> atlas: 2.1.0
+> atlas: 3.0.0
 
 <!--
 Scoreboard only — the one-page "where is everything". Maintained INLINE,

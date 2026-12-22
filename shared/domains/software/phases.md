@@ -11,7 +11,7 @@ project-level phase.
 | **research** | Investigating approaches, competitors, technology | Every research goal (`RG-XXX`, system INDEX → "Research goals") answered by a DR or dropped with a reason; supporting research docs/spikes reviewed; open questions logged |
 | **requirements** | Defining what the system must do | Functional + non-functional requirements written, each has an ID (REQ-XXX), reviewed against mission |
 | **architecture** | Designing system structure | Architecture diagrams created, DRs for key decisions, component decomposition done, data flow mapped |
-| **design** | Detailed design | API contracts defined, data models designed, wireframes for user-facing parts, spike prototypes for risky components — concluded `spikes/<name>/spec.md` + `results.md` per spike (see `spikes.md`) |
+| **design** | Detailed design | **Agreed design baseline** for the targeted release — `design/<version>/` naming the exact scope: `approval: approved` for the version's scope, or `approval: partial` **only** when the targeted release scope is exactly the specifically approved scope (all other exit criteria — including the baseline's own blocking Gaps — still apply; concept material never counts; see `../../design-baselines.md`) — plus API contracts defined, data models designed, wireframes for user-facing parts, spike prototypes for risky components — concluded `spikes/<name>/spec.md` + `results.md` per spike (see `spikes.md`) |
 | **implementation** | Building the system | Code repo created, plan↔code links established, CI/CD running, iterative delivery |
 | **deployed** | In production | System deployed, monitoring in place, runbook written |
 
@@ -19,7 +19,7 @@ project-level phase.
 
 A system advances only when **every exit criterion is satisfied by a named
 artifact**. `audit` checks each criterion against real files and reports met /
-missing / stale; `scope-check` confirms the move aligns with `mission.md`. A gate
+missing / stale; the advance must still align with `mission.md`. A gate
 with unmet criteria or unresolved **blocking** open questions does not pass.
 
 ## Propose advancing — don't wait to be asked
@@ -45,10 +45,13 @@ evidence first.
 
 `architecture` (system structure, component decomposition, key DRs) and `design`
 (API contracts, data models, wireframes) are distinct **phases**, but both produce
-artifacts that live in the single `design/` folder (`design/decisions/`,
-`design/diagrams/`, plus detailed design docs). The phase is the *stage of work*;
-the folder is *where artifacts land*. They don't map 1:1 — a system in the `design`
+artifacts that live in the `design/` folder (`design/decisions/`, plus working
+material in `design/concept/`). The phase is the *stage of work*; the folder is
+*where artifacts land*. They don't map 1:1 — a system in the `design`
 phase still has its `architecture` DRs sitting in `design/decisions/`.
+Phase position also says nothing about approval: only an explicit
+`design/<version>/` baseline counts as agreed design — see
+`../../design-baselines.md`.
 
 ## Template override
 
@@ -63,7 +66,8 @@ Before a system enters `implementation`, verify **and warn loudly if missing**:
    and/or `systems/<sys>/standards.md` must exist and name machine-checkable
    rules.
 2. **Cross-system architectural & communication patterns** — documented in
-   `contracts.md` artifacts (`<sys>/design/contracts/<name>.md`),
+   `contracts.md` artifacts (`<sys>/design/concept/contracts/<name>.md` while
+   working; `<sys>/design/<version>/contracts/` once approved in a baseline),
    `system-map.md` relationship edges, and the DRs that chose them
    (sync vs. async, domain boundaries, data ownership, idempotency,
    auth/isolation). See `contracts.md`.

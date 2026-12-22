@@ -4,12 +4,14 @@ description: Turns blocking open questions (OQ-NNN) that need another
   person's input into an async Markdown questionnaire. Use when the plan is
   blocked on a stakeholder, partner, client, or domain expert who is not in
   the room.
-version: 2.1.0
+version: 3.0.0
 triggers: [user]
 disable-model-invocation: true
 ---
 
 # atlas-questionnaire — Async stakeholder discovery
+
+**Existing plan:** First compare both plan stamps (`AGENTS.md`, `project/DASHBOARD.md`) with `../_atlas/VERSION`. On any mismatch or uncertainty, pause writes and follow `../_atlas/changelog.md` → Upgrade protocol.
 
 Soft dependency: one or more `OQ-NNN` items in
 `project/overview/open-questions.md` (or an owner's `open-questions.md`)

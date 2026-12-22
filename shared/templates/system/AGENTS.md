@@ -17,6 +17,5 @@ See Atlas `../_atlas/conventions.md`. System-specific rules (if any) go here.
 ## What NOT to do here
 [Guardrails — e.g. don't put cross-system concerns here; those go in project/overview.]
 
-## Relevant agents
-orchestrator, session-log, decision-record, audit
-[+ domain agents, e.g. traceability for software systems in implementation.]
+## Relevant skills
+atlas-design, atlas-decision, atlas-research, atlas-resume, atlas-audit

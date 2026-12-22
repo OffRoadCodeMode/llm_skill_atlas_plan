@@ -43,6 +43,11 @@ multi-user — the smallest thing that delivers a daily digest to JD.
 ## Out of scope
 No [overview/out-of-scope.md](overview/out-of-scope.md) yet — created on first rejected concept.
 
+## Design baselines
+| Release | System | Baseline | Approval |
+|---------|--------|----------|----------|
+| MVP | feed-collector | [MVP](systems/feed-collector/design/MVP/INDEX.md) | partial (dedup storage only) |
+
 ## Candidate systems
 - feed-collector (registered, design phase)
 - digest-mailer (candidate; forms once hosting-options concludes)
